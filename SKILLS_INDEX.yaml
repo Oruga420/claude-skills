@@ -1083,11 +1083,11 @@ skills:
     category: workflows
     use_when: "Crear diagramas e informes de arquitectura de sistemas con la profundidad del ejemplo de referencia incluido: componentes, productos, servidores, flujos de requests y datos, runtime/LLM, cadencias, wo"
 
-  - name: game-studio
-    folder: game-studio/
-    activation: /game-studio
+  - name: judge-charly-gamer
+    folder: judge-charly-gamer/
+    activation: /judge-charly-gamer
     category: workflows
-    triggers: ["game-studio", "Judge Charly Gamer", "plan para un videojuego", "game prototype", "game playtest"]
+    triggers: ["judge-charly-gamer", "Judge Charly Gamer", "plan para un videojuego", "game prototype", "game playtest"]
     use_when: Elegir motor y herramientas para un videojuego, definir un vertical slice y revisar el plan antes de construir.
     avoid_when: Desarrollo general no relacionado con juegos.
     examples:

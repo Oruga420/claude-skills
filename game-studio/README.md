@@ -1,11 +1,3 @@
-# Game Studio v1.0.0
+# Game Studio se mudó
 
-Un solo skill para elegir motor y herramientas por tipo de juego, planear una primera versión jugable y pasarla por **Judge Charly Gamer** antes de construir. El juez devuelve **GO**, **REVISE** o **STOP**. El catálogo cita 20 repositorios públicos; no distribuye sus motores, plugins ni assets.
-
-## Instalar y probar
-
-Copia la carpeta completa `game-studio` a `~/.claude/skills/` para Claude Code o a `.agents/skills/` dentro de tu proyecto para Codex. En Claude Code usa `/game-studio`; en Codex usa `$game-studio`.
-
-> Elige motor para un juego web 2D para celular, propón un vertical slice y pásalo por Judge Charly Gamer. No construyas todavía.
-
-Los scripts usan Python 3 y no requieren paquetes externos. Desde la raíz del repo: `python3 -m unittest discover -s game-studio/scripts`. Las pruebas cubren selección de herramientas y bloqueo de planes no aprobados, no ejecución de motores o servicios externos.
+El skill ahora se llama [Judge Charly Gamer](../judge-charly-gamer/).
