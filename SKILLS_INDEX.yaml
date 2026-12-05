@@ -21,7 +21,7 @@
 
 meta:
   version: 1
-  total_skills: 107
+  total_skills: 108
   maintainer: Oruga420
   read_before_use: true
   tip: >
@@ -1082,6 +1082,16 @@ skills:
     activation: /diagramas-de-sistemas
     category: workflows
     use_when: "Crear diagramas e informes de arquitectura de sistemas con la profundidad del ejemplo de referencia incluido: componentes, productos, servidores, flujos de requests y datos, runtime/LLM, cadencias, wo"
+
+  - name: game-studio
+    folder: game-studio/
+    activation: /game-studio
+    category: workflows
+    triggers: ["game-studio", "Judge Charly Gamer", "plan para un videojuego", "game prototype", "game playtest"]
+    use_when: Elegir motor y herramientas para un videojuego, definir un vertical slice y revisar el plan antes de construir.
+    avoid_when: Desarrollo general no relacionado con juegos.
+    examples:
+      - "Planea un juego web 2D y pásalo por Judge Charly Gamer sin construir"
 
   - name: judge-charly
     folder: judge-charly/
