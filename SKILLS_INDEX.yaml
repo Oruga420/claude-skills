@@ -21,7 +21,7 @@
 
 meta:
   version: 1
-  total_skills: 108
+  total_skills: 109
   maintainer: Oruga420
   read_before_use: true
   tip: >
@@ -981,6 +981,23 @@ skills:
       - "Turn this short story into an animated scene" -> seedance-animator
       - "Make an anime clip of my character sailing at dawn" -> seedance-animator
       - "Generate a podcast from my notebook" -> notebook-research
+
+  - name: manga-a-anime
+    folder: manga-a-anime/
+    activation: null
+    category: integrations
+    triggers: ["pasa este manga a anime", "hazme el anime de estas páginas", "manga to anime", "Happy Wan", "anima mis viñetas", "Nano Banana + Happy Wan"]
+    use_when: >
+      Turn black-and-white manga, comic or webtoon pages into a full-color anime
+      episode on Higgsfield: cut the pages into panels, clean the speech bubbles,
+      build a color model sheet, animate two panels per Happy Wan clip with native
+      voices, add a continuous score and edit a 9:16 split-screen with subtitles in
+      the Higgsfield sandbox.
+    avoid_when: An original story with no manga pages (use seedance-animator) or a single still image.
+    examples:
+      - "Pasa estas 3 páginas de mi manga a anime con Happy Wan" -> manga-a-anime
+      - "Replica la técnica de Nano Banana y Happy Wan con mi manga de la rana" -> manga-a-anime
+      - "Turn this short story into an animated scene" -> seedance-animator
 
   - name: sesh-3d-print
     folder: sesh-3d-print/

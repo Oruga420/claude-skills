@@ -1,0 +1,450 @@
+{
+ "assets_dir": "assets",
+ "out": "anime_final.mp4",
+ "fonts": {
+  "serif_jp": {
+   "path": "/home/user/fonts/NotoSerifJP.ttf",
+   "var": "Bold"
+  },
+  "serif_jp_black": {
+   "path": "/home/user/fonts/NotoSerifJP.ttf",
+   "var": "Black"
+  },
+  "sans_jp": {
+   "path": "/home/user/fonts/NotoSansJP.ttf",
+   "var": "Bold"
+  },
+  "latin": {
+   "path": "/usr/share/fonts/truetype/higgsfield/Montserrat-ExtraBold.ttf"
+  }
+ },
+ "title_jp": "第一話「蛙の旅立ち」",
+ "title_es": "EPISODIO 1 · LA PARTIDA DE LA RANA",
+ "chip_top": "Higgsfield Happy Wan",
+ "chip_page": "MANGA · PÁG. {n}/{total}",
+ "progress_label": "PANEL {i:02d}/{n}",
+ "progress_done": "PANELES {n}/{n}",
+ "pages": [
+  {
+   "id": "p1",
+   "path": "p1.jpg",
+   "panels": [
+    [
+     "p1a",
+     [
+      [
+       36,
+       34
+      ],
+      [
+       990,
+       34
+      ],
+      [
+       990,
+       338
+      ],
+      [
+       36,
+       338
+      ]
+     ]
+    ],
+    [
+     "p1b",
+     [
+      [
+       36,
+       354
+      ],
+      [
+       542,
+       354
+      ],
+      [
+       507,
+       610
+      ],
+      [
+       36,
+       610
+      ]
+     ]
+    ],
+    [
+     "p1c",
+     [
+      [
+       552,
+       354
+      ],
+      [
+       990,
+       354
+      ],
+      [
+       990,
+       610
+      ],
+      [
+       514,
+       610
+      ]
+     ]
+    ],
+    [
+     "p1d",
+     [
+      [
+       36,
+       626
+      ],
+      [
+       990,
+       626
+      ],
+      [
+       990,
+       990
+      ],
+      [
+       36,
+       990
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p2",
+   "path": "p2.jpg",
+   "panels": [
+    [
+     "p2a",
+     [
+      [
+       36,
+       34
+      ],
+      [
+       990,
+       34
+      ],
+      [
+       990,
+       338
+      ],
+      [
+       36,
+       338
+      ]
+     ]
+    ],
+    [
+     "p2b",
+     [
+      [
+       36,
+       354
+      ],
+      [
+       505,
+       354
+      ],
+      [
+       526,
+       657
+      ],
+      [
+       36,
+       657
+      ]
+     ]
+    ],
+    [
+     "p2c",
+     [
+      [
+       511,
+       354
+      ],
+      [
+       990,
+       354
+      ],
+      [
+       990,
+       990
+      ],
+      [
+       572,
+       990
+      ]
+     ]
+    ],
+    [
+     "p2d",
+     [
+      [
+       36,
+       673
+      ],
+      [
+       529,
+       673
+      ],
+      [
+       560,
+       990
+      ],
+      [
+       36,
+       990
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p3",
+   "path": "p3.jpg",
+   "panels": [
+    [
+     "p3a",
+     [
+      [
+       36,
+       34
+      ],
+      [
+       990,
+       34
+      ],
+      [
+       990,
+       338
+      ],
+      [
+       36,
+       338
+      ]
+     ]
+    ],
+    [
+     "p3b",
+     [
+      [
+       36,
+       354
+      ],
+      [
+       612,
+       354
+      ],
+      [
+       572,
+       662
+      ],
+      [
+       36,
+       702
+      ]
+     ]
+    ],
+    [
+     "p3c",
+     [
+      [
+       624,
+       354
+      ],
+      [
+       990,
+       354
+      ],
+      [
+       990,
+       632
+      ],
+      [
+       580,
+       660
+      ]
+     ]
+    ],
+    [
+     "p3d",
+     [
+      [
+       36,
+       718
+      ],
+      [
+       990,
+       648
+      ],
+      [
+       990,
+       990
+      ],
+      [
+       36,
+       990
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "file": "c1.mp4",
+   "panels": [
+    "p1a",
+    "p1b"
+   ],
+   "dur": 7.041667,
+   "cuts": [
+    3.5
+   ],
+   "gain_db": 2.0
+  },
+  {
+   "file": "c2.mp4",
+   "panels": [
+    "p1c",
+    "p1d"
+   ],
+   "dur": 7.041667,
+   "cuts": [
+    2.5
+   ],
+   "gain_db": 0.5
+  },
+  {
+   "file": "c3.mp4",
+   "panels": [
+    "p2a",
+    "p2b"
+   ],
+   "dur": 9.041667,
+   "cuts": [
+    4.5
+   ],
+   "gain_db": 1.0
+  },
+  {
+   "file": "c4.mp4",
+   "panels": [
+    "p2c",
+    "p2d"
+   ],
+   "dur": 10.041667,
+   "cuts": [
+    5.5
+   ],
+   "gain_db": -0.5
+  },
+  {
+   "file": "c5.mp4",
+   "panels": [
+    "p3a",
+    "p3b"
+   ],
+   "dur": 8.041667,
+   "cuts": [
+    3.541667
+   ],
+   "gain_db": -1.0
+  },
+  {
+   "file": "c6.mp4",
+   "panels": [
+    "p3c",
+    "p3d"
+   ],
+   "dur": 8.041667,
+   "cuts": [
+    3.5
+   ],
+   "gain_db": -1.2
+  }
+ ],
+ "end": {
+  "dur": 2.5,
+  "page": "p3",
+  "box": [
+   752,
+   900,
+   972,
+   978
+  ],
+  "big": "つづく",
+  "small": "CONTINUARÁ",
+  "jp": "刃が交わる、激闘の行方は――!?",
+  "es": "Las espadas se cruzan… ¿cómo terminará este duelo?"
+ },
+ "subs": [
+  {
+   "start": 3.7,
+   "end": 6.95,
+   "text": "Así que este es… el legendario Estanque de Lotos…"
+  },
+  {
+   "start": 11.35,
+   "end": 13.95,
+   "text": "¡Mi camino lo abro yo!"
+  },
+  {
+   "start": 14.4,
+   "end": 18.1,
+   "text": "Más allá de esta niebla… debe estar el santuario legendario…"
+  },
+  {
+   "start": 20.75,
+   "end": 23.05,
+   "text": "¡Esta sed de sangre… viene de debajo del agua!"
+  },
+  {
+   "start": 23.85,
+   "end": 25.55,
+   "text": "¡Lárgate, ranita!"
+  },
+  {
+   "start": 25.95,
+   "end": 28.6,
+   "text": "¡No tendré piedad con quien profane el santuario!"
+  },
+  {
+   "start": 29.45,
+   "end": 30.8,
+   "text": "¡No pienso retroceder!"
+  },
+  {
+   "start": 30.9,
+   "end": 33.05,
+   "text": "¡En guardia, a duelo limpio!"
+  },
+  {
+   "start": 37.95,
+   "end": 41.1,
+   "text": "(¡Qué fuerza…! Un solo roce y se acabó…)",
+   "style": "inner"
+  },
+  {
+   "start": 41.25,
+   "end": 44.75,
+   "text": "¡Deja de brincotear, renacuajo insolente!"
+  },
+  {
+   "start": 45.25,
+   "end": 47.7,
+   "text": "¡Mi viaje no termina aquí!"
+  }
+ ],
+ "music": {
+  "file": "music.mp3",
+  "delay": 1.6,
+  "volume": 0.38
+ }
+}
