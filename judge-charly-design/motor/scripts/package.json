@@ -1,0 +1,9 @@
+{
+  "name": "design-it-tools",
+  "private": true,
+  "description": "Measurement tools for the /design-it and /judge-charly-design skills. Uses the Chromium already cached by Playwright, or the system Chrome or Edge.",
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

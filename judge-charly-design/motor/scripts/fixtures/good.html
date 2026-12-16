@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Known good</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 16px; background: #ffffff; color: #1a1a1a; }
+  .muted { color: #595959; font-size: 14px; }
+  button { min-width: 44px; min-height: 44px; padding: 8px 14px; border: 1px solid #1a1a1a; background: #ffffff; color: #1a1a1a; }
+  label { display: block; margin: 8px 0 4px; }
+  input { min-height: 44px; border: 1px solid #1a1a1a; padding: 0 8px; }
+  a { color: #0b57d0; }
+  :focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  .lift { width: 40px; height: 10px; background: #1a1a1a; animation: lift 2s ease-in-out infinite; }
+  @keyframes lift { from { transform: translateY(0); } to { transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .lift { animation: none; } }
+</style>
+</head>
+<body>
+  <h1>One title</h1>
+  <h2>A section</h2>
+  <p class="muted">Readable secondary text on white.</p>
+  <button type="button">Save</button>
+  <button type="button" aria-label="Close"><svg width="20" height="20" aria-hidden="true"><rect width="20" height="20"/></svg></button>
+  <label for="email">Email</label>
+  <input id="email" type="email">
+  <p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=" width="40" height="40" alt="Sample"></p>
+  <div class="lift"></div>
+  <p><a href="#x">A link with a focus ring</a></p>
+</body>
+</html>

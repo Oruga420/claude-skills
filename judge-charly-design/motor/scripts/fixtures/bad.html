@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Known bad</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #ffffff; }
+  a, button, input { outline: none; }
+  .faint { color: #a3a3a3; font-size: 14px; }
+  .tiny { width: 14px; height: 14px; padding: 0; border: 1px solid #333; background: #eee; }
+  .wide { width: 620px; height: 20px; background: #ddd; }
+  .hero { background: linear-gradient(90deg, #f0f, #0ff); padding: 12px; }
+  .mover { position: relative; animation: slide 2s linear infinite; width: 40px; height: 10px; background: #444; }
+  @keyframes slide { from { left: 0; } to { left: 120px; } }
+</style>
+</head>
+<body>
+  <h1>First title</h1>
+  <h3>Skipped a level</h3>
+  <h1>Second title</h1>
+  <p class="faint">This grey text is too faint to read on white.</p>
+  <button class="tiny">x</button>
+  <button class="icon"><svg width="20" height="20" aria-hidden="true"><rect width="20" height="20"/></svg></button>
+  <input type="text" placeholder="Email">
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=" width="40" height="40">
+  <div class="hero"><span>Text on a gradient</span></div>
+  <div class="wide"></div>
+  <div class="mover"></div>
+  <a href="#x">A link with no focus ring</a>
+</body>
+</html>

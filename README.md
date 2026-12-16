@@ -229,6 +229,7 @@ Each one lists what to bring (API keys, voice id, webcam, CLIs) in its Requireme
 | [agent-dream](./agent-dream/) | Gated curation loop for self-evolving agents |
 | [diagramas-de-sistemas](./diagramas-de-sistemas/) | Crear diagramas e informes de arquitectura de sistemas con la profundidad del ejemplo de referencia incluido: componentes, productos, servidores, flujos de requests y datos, runtime/LLM, cadencias, wo |
 | [judge-charly](./judge-charly/) | Pelotón de fusilamiento adversarial para teorías, diagnósticos y drafts |
+| [judge-charly-design](./judge-charly-design/) | Jurado de diseño adversarial: 3 investigadores entregan prototipos renderizados y 7 jueces, uno por lente, los califican contra el diseño actual; el marcador lo saca código. Necesita Playwright y Opus |
 | [point-by-point](./point-by-point/) | The 5-line rule |
 | [projectstatus](./projectstatus/) | Living per-project status snapshot, updated at every breakpoint |
 | [search-skills](./search-skills/) | Busca skills relevantes en tu clon local del repo publico de skills (github.com/Oruga420/claude-skills, ruta en `SKILLS_REPO`, por defecto `~/claude-skills`) usando palabras clave o una descripcion de |
@@ -356,7 +357,7 @@ See [`tests/README.md`](./tests/README.md) for conventions, shared helpers, and 
 
 MIT for the skills authored in this repo — see [`LICENSE`](./LICENSE).
 
-Three directories are vendored from their original authors and are **not** covered by that
+These directories are vendored from their original authors and are **not** covered by that
 MIT grant. Check their terms before using them commercially or inside a team:
 
 | Directory | Origin | Terms |
@@ -364,3 +365,4 @@ MIT grant. Check their terms before using them commercially or inside a team:
 | [`huashu-design/`](./huashu-design/) | alchaincyf/huashu-design | **Personal Use License** — personal use only. Does not permit company/team integration or delivery to paying clients. |
 | [`watch/`](./watch/) | Bradley Bonanno | MIT |
 | [`awesome-design-md/`](./awesome-design-md/) | VoltAgent/awesome-design-md | MIT |
+| [`judge-charly-design/motor/sources/`](./judge-charly-design/motor/sources/), [`judge-charly-design/library/`](./judge-charly-design/library/) | 9 design skills (Anthropic, Paul Bakaus, nextlevelbuilder, Leon Lin, Emil Kowalski, ibelick, Dammyjay93, Nutlope, GitHub), VoltAgent/awesome-design-md, Anthropic theme-factory | Apache-2.0 or MIT; each source keeps its own LICENSE, provenance and commits in [`SOURCES.md`](./judge-charly-design/motor/sources/SOURCES.md) |

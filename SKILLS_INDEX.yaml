@@ -1116,6 +1116,16 @@ skills:
     category: workflows
     use_when: "Pelotón de fusilamiento adversarial para teorías, diagnósticos y drafts"
 
+  - name: judge-charly-design
+    folder: judge-charly-design/
+    activation: /judge-charly-design
+    category: workflows
+    triggers: ["judge-charly-design", "jurado de diseño", "fusila este diseño", "cuál diseño es mejor"]
+    use_when: Decidir entre direcciones de diseño de una pantalla con prototipos renderizados y 7 jueces que califican contra el diseño actual.
+    avoid_when: Ajustes chicos de estilo que no ameritan diez agentes Opus por corrida.
+    examples:
+      - "/judge-charly-design la pantalla de checkout"
+
   - name: point-by-point
     folder: point-by-point/
     activation: /point-by-point
