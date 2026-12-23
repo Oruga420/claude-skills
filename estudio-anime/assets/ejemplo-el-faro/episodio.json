@@ -1,0 +1,205 @@
+{
+  "titulo": "El faro",
+  "episodio": 1,
+  "fps": 24,
+  "ancho": 1920,
+  "alto": 1080,
+  "comercial": true,
+  "paleta": {
+    "tinta": "#19142c",
+    "luz": "#fff4de",
+    "acento": "#ffc93f"
+  },
+  "foto": {
+    "brillo": 0.2,
+    "tinte": "noche",
+    "grano": 4,
+    "vineta": 0.18
+  },
+  "personajes": [
+    {
+      "id": "nina",
+      "descripcion": "Impermeable amarillo, botas rojas, pelo azul noche, ojos turquesa",
+      "voz": {
+        "ref": "assets/voces/nina.wav",
+        "ref_texto": ""
+      }
+    }
+  ],
+  "tomas": [
+    {
+      "id": "t01",
+      "dur": 3.4,
+      "motor": "claude-animation-base",
+      "plano": "general",
+      "evento": "la luz del faro parpadea y se apaga",
+      "camara": "deriva lenta a la derecha",
+      "entrada": "iris",
+      "cadencia": 2,
+      "cruda": "crudas/t01.mp4",
+      "lecturas": [
+        {
+          "t": 0.5,
+          "dur": 1.1,
+          "que": "una nina camina sola por el muelle"
+        },
+        {
+          "t": 1.7,
+          "dur": 1.5,
+          "que": "el faro se apaga"
+        }
+      ],
+      "fx": [
+        {
+          "tipo": "lluvia",
+          "t": 0,
+          "dur": 3.4,
+          "intensidad": 0.55
+        }
+      ],
+      "sfx": [
+        {
+          "archivo": "audio/sfx/lluvia.wav",
+          "t": 0,
+          "dur": 6.8,
+          "db": -21
+        },
+        {
+          "archivo": "audio/sfx/apaga.wav",
+          "t": 1.7,
+          "db": -10
+        }
+      ],
+      "foco": [
+        0.17,
+        0.62
+      ]
+    },
+    {
+      "id": "t02",
+      "dur": 3.4,
+      "motor": "claude-animation-base",
+      "plano": "corto",
+      "evento": "pasa de la duda a la decision",
+      "camara": "avance lento",
+      "entrada": "corte",
+      "cadencia": 2,
+      "cruda": "crudas/t02.mp4",
+      "lecturas": [
+        {
+          "t": 0.2,
+          "dur": 0.7,
+          "que": "mira hacia el faro, preocupada"
+        },
+        {
+          "t": 0.95,
+          "dur": 1.2,
+          "que": "pregunta"
+        },
+        {
+          "t": 2.45,
+          "dur": 0.8,
+          "que": "se decide"
+        }
+      ],
+      "fx": [
+        {
+          "tipo": "lluvia",
+          "t": 0,
+          "dur": 3.4,
+          "intensidad": 0.25
+        }
+      ],
+      "dialogos": [
+        {
+          "personaje": "nina",
+          "t": 0.95,
+          "texto": "¿Sigues ahí?",
+          "archivo": "audio/voz/t02_1.wav"
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "dur": 4.6,
+      "motor": "claude-animation-base",
+      "plano": "entero",
+      "evento": "alza el farol y el faro le contesta",
+      "camara": "sacudida en el golpe y avance",
+      "entrada": "barrido",
+      "cadencia": 2,
+      "cruda": "crudas/t03.mp4",
+      "foto": {
+        "brillo": 0.24,
+        "tinte": "atardecer",
+        "grano": 4,
+        "vineta": 0.14
+      },
+      "lecturas": [
+        {
+          "t": 0.1,
+          "dur": 0.6,
+          "que": "toma impulso y alza el farol"
+        },
+        {
+          "t": 1.35,
+          "dur": 1.4,
+          "que": "el faro vuelve a encender"
+        },
+        {
+          "t": 3.0,
+          "dur": 1.4,
+          "que": "titulo"
+        }
+      ],
+      "fx": [
+        {
+          "tipo": "impacto",
+          "t": 0.7083,
+          "dur": 0.25,
+          "x": 0.41,
+          "y": 0.42,
+          "color": "#ffc93f"
+        },
+        {
+          "tipo": "lineas_foco",
+          "t": 0.9583,
+          "dur": 0.42,
+          "x": 0.41,
+          "y": 0.42,
+          "intensidad": 0.6,
+          "color": "#fff4de"
+        },
+        {
+          "tipo": "motas",
+          "t": 1.4,
+          "dur": 3.2,
+          "intensidad": 0.7,
+          "mezcla": "screen"
+        }
+      ],
+      "sfx": [
+        {
+          "archivo": "audio/sfx/golpe.wav",
+          "t": 0.7083,
+          "db": -5
+        }
+      ]
+    }
+  ],
+  "tarjetas": [
+    {
+      "tipo": "fin",
+      "t": 9.0,
+      "dur": 2.4,
+      "texto": "El faro",
+      "sub": "Episodio 1"
+    }
+  ],
+  "musica": [
+    {
+      "archivo": "audio/musica/fondo.wav",
+      "t": 0
+    }
+  ]
+}

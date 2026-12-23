@@ -21,7 +21,7 @@
 
 meta:
   version: 1
-  total_skills: 109
+  total_skills: 111
   maintainer: Oruga420
   read_before_use: true
   tip: >
@@ -998,6 +998,23 @@ skills:
       - "Pasa estas 3 páginas de mi manga a anime con Happy Wan" -> manga-a-anime
       - "Replica la técnica de Nano Banana y Happy Wan con mi manga de la rana" -> manga-a-anime
       - "Turn this short story into an animated scene" -> seedance-animator
+
+  - name: estudio-anime
+    folder: estudio-anime/
+    activation: null
+    category: integrations
+    triggers: ["hazme un anime", "haz un episodio de anime", "crea un opening", "anima a mi personaje", "pasa mi historia a anime", "make an anime episode", "AniSora", "FramePack", "Claude Animation Base"]
+    use_when: >
+      Produce an original anime short, episode, opening or dialogue scene from an
+      idea, script or story bible. Checks the machine, writes a shot plan, sends
+      each shot to the best of 20 open repos that fits the GPU (or to a fallback),
+      then matches cadence and color, mixes voices, music and effects, adds
+      subtitles and renders with HyperFrames. Works without a GPU.
+    avoid_when: Manga pages already drawn (use manga-a-anime), or a clip made only on Replicate with Seedance (use seedance-animator).
+    examples:
+      - "Hazme un corto de anime de 30 segundos con mi personaje" -> estudio-anime
+      - "Crea el opening de mi serie con letra en español" -> estudio-anime
+      - "Pasa estas 3 páginas de mi manga a anime" -> manga-a-anime
 
   - name: sesh-3d-print
     folder: sesh-3d-print/

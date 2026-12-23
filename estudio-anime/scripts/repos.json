@@ -1,0 +1,497 @@
+{
+  "verificado": "2026-12-22",
+  "nota": "vram_min_gb: 0 = no pide GPU; null = el README no publica cifra. commit = HEAD el dia de la verificacion, util para reproducir.",
+  "repos": [
+    {
+      "n": 1,
+      "clave": "claude-animation-base",
+      "nombre": "Claude Animation Base",
+      "url": "https://github.com/JohnHeibel/ClaudeAnimationBase",
+      "commit": "0ac8bf2",
+      "etapa": "dibujo",
+      "lo_mejor": "Tomas pintadas a mano por codigo (linea que hierve, acuarela) y el mejor metodo de direccion: lecturas, anticipacion y revision por hojas de contacto",
+      "vram_min_gb": 0,
+      "nota_hw": "Node, Chrome y ffmpeg. Sin GPU usar --soft-gl: unos 5 s por cuadro a 1080p con acuarela",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "MIT",
+      "comercial": "si",
+      "instalar": [
+        "npm install"
+      ],
+      "externo": null
+    },
+    {
+      "n": 2,
+      "clave": "hyperframes",
+      "nombre": "HyperFrames",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "commit": "8bf8c18",
+      "etapa": "montaje",
+      "lo_mejor": "La mesa de montaje: une todas las tomas, transiciones, subtitulos y audio en HTML editable y saca el MP4 siempre igual",
+      "vram_min_gb": 0,
+      "nota_hw": "Node 22.19+, FFmpeg y Chrome",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "Apache-2.0",
+      "comercial": "si",
+      "instalar": [
+        "npx --yes hyperframes@0.10.62 doctor --json"
+      ],
+      "sin_clonar": true,
+      "externo": null
+    },
+    {
+      "n": 3,
+      "clave": "remotion",
+      "nombre": "Remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "commit": "d9fb361",
+      "etapa": "montaje",
+      "lo_mejor": "Opening y ending con letra sincronizada y creditos por datos: una plantilla que se reusa en cada episodio",
+      "vram_min_gb": 0,
+      "nota_hw": "Node y Chrome",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "Remotion License",
+      "comercial": "condicionado",
+      "aviso": "Gratis para individuos y empresas de hasta 3 empleados. Con mas, pide licencia de empresa.",
+      "instalar": [
+        "npx --yes create-video@latest"
+      ],
+      "sin_clonar": true,
+      "externo": null
+    },
+    {
+      "n": 4,
+      "clave": "p5js",
+      "nombre": "p5.js",
+      "url": "https://github.com/processing/p5.js",
+      "commit": "05375dd",
+      "etapa": "dibujo",
+      "lo_mejor": "Efectos de anime con transparencia: lineas de foco, lineas de velocidad, petalos, lluvia, chispas y cuadros de impacto",
+      "vram_min_gb": 0,
+      "nota_hw": "Solo Chrome. Ya viene envuelto en scripts/fx_render.mjs",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "LGPL-2.1",
+      "comercial": "si",
+      "instalar": [
+        "npm install p5 puppeteer-core gsap"
+      ],
+      "sin_clonar": true,
+      "externo": null
+    },
+    {
+      "n": 5,
+      "clave": "anidoc",
+      "nombre": "AniDoc",
+      "url": "https://github.com/robbyant-research/AniDoc",
+      "commit": "77e0696",
+      "etapa": "dibujo",
+      "lo_mejor": "Colorea una secuencia de bocetos con la hoja del personaje como referencia, sin que cambie de diseno",
+      "vram_min_gb": 14,
+      "nota_hw": "Unos 14 GB. Trabaja a 512x320 y 14 cuadros por pasada, asi que siempre pasa despues por Video2X",
+      "so": [
+        "linux"
+      ],
+      "licencia": "Apache-2.0",
+      "comercial": "condicionado",
+      "aviso": "El codigo es Apache, pero carga Stable Video Diffusion: revisa la licencia de Stability antes de vender el resultado.",
+      "instalar": [
+        "conda create -n anidoc python=3.8 -y",
+        "conda activate anidoc",
+        "bash install.sh"
+      ],
+      "pesos": [
+        "stabilityai/stable-video-diffusion-img2vid-xt",
+        "Yhmeng1106/anidoc",
+        "facebook/cotracker (cotracker2.pth)"
+      ],
+      "externo": "Space de Hugging Face fffiloni/AniDoc (14 cuadros por video)"
+    },
+    {
+      "n": 6,
+      "clave": "see-through",
+      "nombre": "See-through",
+      "url": "https://github.com/shitagaki-lab/see-through",
+      "commit": "fc4440d",
+      "etapa": "personajes",
+      "lo_mejor": "De una sola ilustracion saca hasta 23 capas en PSD con las partes ocultas ya pintadas",
+      "vram_min_gb": 8,
+      "nota_hw": "8 GB con NF4 o block swap, 12 GB con --group_offload, 16 GB sin ajustes",
+      "so": [
+        "linux",
+        "windows"
+      ],
+      "licencia": "Apache-2.0",
+      "comercial": "si",
+      "aviso": "Es investigacion abierta y no tiene servicio de pago. Si una web cobra por esto, no es de ellos.",
+      "instalar": [
+        "conda create -n see_through python=3.12 -y",
+        "conda activate see_through",
+        "pip install torch==2.8.0+cu128 torchvision==0.23.0+cu128 torchaudio==2.8.0+cu128 --index-url https://download.pytorch.org/whl/cu128",
+        "pip install -r requirements.txt",
+        "pip install -r requirements-inference-bnb.txt",
+        "ln -sf common/assets assets"
+      ],
+      "externo": "Space de Hugging Face 24yearsold/see-through-demo (1 o 2 PSD al dia, gratis)"
+    },
+    {
+      "n": 7,
+      "clave": "mesh-avatar-studio",
+      "nombre": "Mesh Avatar Studio",
+      "url": "https://github.com/shinshin86/mesh-avatar-studio",
+      "commit": "239565b",
+      "etapa": "personajes",
+      "lo_mejor": "Tomas de dialogo: de una ilustracion de busto a un personaje que parpadea, respira, mueve el pelo y habla con el audio",
+      "vram_min_gb": 0,
+      "nota_hw": "Node 22.17+, Python con uv y Chromium de Playwright. Unos 30 minutos por personaje",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "MIT",
+      "comercial": "si",
+      "aviso": "El personaje de muestra Miko no entra en la licencia MIT.",
+      "instalar": [
+        "npx --yes create-mesh-avatar-studio",
+        "npx playwright install chromium",
+        "npm run doctor"
+      ],
+      "externo": null
+    },
+    {
+      "n": 8,
+      "clave": "langcore-live2d",
+      "nombre": "LangCore Live2D Studio",
+      "url": "https://github.com/Misakago/langcore-live2d-studio",
+      "commit": "e259b28",
+      "etapa": "personajes",
+      "lo_mejor": "Heroe de cuerpo entero con fisica de pelo y ropa, cambios de pose, vestuario y expresion, sin el SDK de Live2D",
+      "vram_min_gb": 0,
+      "nota_hw": "Navegador con WebGL2, Node y pnpm. Las capas las pinta un modelo de imagen",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "AGPL-3.0",
+      "comercial": "condicionado",
+      "aviso": "Hay instaladores falsos para Windows (LangCore-Live2D-Studio-x64.7z y .exe) que el autor marca como posible malware: usa solo git clone. Los personajes incluidos son CC BY-NC-ND; con arte y rig propios, el modelo es tuyo.",
+      "instalar": [
+        "pnpm install",
+        "pnpm run dev"
+      ],
+      "externo": "Demo en linea del proyecto (langcore-live2d-studio.togetherconsider.workers.dev)"
+    },
+    {
+      "n": 9,
+      "clave": "inochi2d",
+      "nombre": "Inochi2D",
+      "url": "https://github.com/Inochi2D/inochi2d",
+      "commit": "08aa172",
+      "etapa": "personajes",
+      "lo_mejor": "El rig fino y permanente: formato abierto de marionetas 2D para el protagonista que vuelve en cada episodio",
+      "vram_min_gb": 0,
+      "nota_hw": "El repo es la libreria. Para animar se usa Inochi Creator (app de escritorio), que tambien exporta video",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "BSD-2-Clause",
+      "comercial": "si",
+      "aviso": "El ajuste del rig se hace a mano en Inochi Creator; un agente no lo termina solo.",
+      "instalar": [
+        "Descargar Inochi Creator: https://github.com/Inochi2D/inochi-creator/releases"
+      ],
+      "sin_clonar": true,
+      "externo": null
+    },
+    {
+      "n": 10,
+      "clave": "three-vrm",
+      "nombre": "three-vrm",
+      "url": "https://github.com/pixiv/three-vrm",
+      "commit": "d381848",
+      "etapa": "personajes",
+      "lo_mejor": "Previz: un personaje 3D con sombreado anime para probar camaras, giros y poses antes de gastar GPU, y para tomas con mucho movimiento de camara",
+      "vram_min_gb": 0,
+      "nota_hw": "Navegador con WebGL",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "MIT",
+      "comercial": "si",
+      "aviso": "Cada archivo VRM trae su propia licencia de uso: leela en los metadatos del modelo.",
+      "instalar": [
+        "npm install three @pixiv/three-vrm"
+      ],
+      "sin_clonar": true,
+      "externo": null
+    },
+    {
+      "n": 11,
+      "clave": "kalidokit",
+      "nombre": "Kalidokit",
+      "url": "https://github.com/yeemachine/kalidokit",
+      "commit": "6437947",
+      "etapa": "actuacion",
+      "lo_mejor": "Convierte los puntos de cara, cuerpo y manos de una webcam o video en rotaciones para un VRM: actuas tu y se mueve el heroe",
+      "vram_min_gb": 0,
+      "nota_hw": "Navegador y webcam, o un video grabado",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "MIT",
+      "comercial": "si",
+      "aviso": "El autor lo declaro obsoleto. Sigue instalable, pero para la cara usa los blendshapes de MediaPipe Face Landmarker y deja Kalidokit para cuerpo y manos.",
+      "instalar": [
+        "npm install kalidokit @mediapipe/tasks-vision"
+      ],
+      "sin_clonar": true,
+      "externo": null
+    },
+    {
+      "n": 12,
+      "clave": "easyvtuber",
+      "nombre": "EasyVtuber",
+      "url": "https://github.com/yuyuyzl/EasyVtuber",
+      "commit": "f7dd2de",
+      "etapa": "actuacion",
+      "lo_mejor": "Una sola imagen que copia el giro de tu cabeza: reacciones y planos de escucha sin hacer rig",
+      "vram_min_gb": null,
+      "nota_hw": "Windows 10 u 11 y una grafica de juego de los ultimos 5 anos (NVIDIA, AMD o Intel)",
+      "so": [
+        "windows"
+      ],
+      "licencia": "MIT",
+      "comercial": "si",
+      "instalar": [
+        "git submodule init",
+        "git submodule update --recursive --remote",
+        "Seguir la seccion Installation del README o usar su paquete ya armado"
+      ],
+      "externo": null
+    },
+    {
+      "n": 13,
+      "clave": "open-llm-vtuber",
+      "nombre": "Open-LLM-VTuber",
+      "url": "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber",
+      "commit": "992309c",
+      "etapa": "actuacion",
+      "lo_mejor": "Ensayo: platicas con el personaje en voz alta y de ahi salen su forma de hablar, sus muletillas y lineas que suenan vivas",
+      "vram_min_gb": 0,
+      "nota_hw": "Corre en CPU con APIs en la nube, o local con GPU",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "MIT",
+      "comercial": "condicionado",
+      "aviso": "Los modelos Live2D de muestra tienen licencia aparte de Live2D Inc.: sirven para ensayar, no para el episodio.",
+      "instalar": [
+        "uv sync",
+        "uv run run_server.py"
+      ],
+      "externo": "Ensayo por texto con Claude haciendo de personaje"
+    },
+    {
+      "n": 14,
+      "clave": "cosyvoice",
+      "nombre": "CosyVoice 3",
+      "url": "https://github.com/QwenAudio/CosyVoice",
+      "commit": "06becc8",
+      "etapa": "voz",
+      "lo_mejor": "Una voz por personaje a partir de una muestra corta, con espanol incluido y control de emocion y velocidad",
+      "vram_min_gb": null,
+      "nota_hw": "Modelo de 0.5B. El README no publica VRAM: prueba una linea antes del lote",
+      "so": [
+        "linux",
+        "windows"
+      ],
+      "licencia": "Apache-2.0",
+      "comercial": "si",
+      "aviso": "Clona solo voces propias, disenadas o con permiso de su dueno. Nada de actores de doblaje famosos.",
+      "clonar_extra": "--recursive",
+      "instalar": [
+        "conda create -n cosyvoice -y python=3.10",
+        "conda activate cosyvoice",
+        "pip install -r requirements.txt"
+      ],
+      "pesos": [
+        "FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+      ],
+      "externo": "Conector de ElevenLabs"
+    },
+    {
+      "n": 15,
+      "clave": "ace-step",
+      "nombre": "ACE-Step 1.5",
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5",
+      "commit": "2e59c9d",
+      "etapa": "musica",
+      "lo_mejor": "Opening, ending y musica de fondo completos en tu maquina, con letra en espanol o japones, BPM fijo y tiempos de letra (LRC)",
+      "vram_min_gb": 4,
+      "nota_hw": "Menos de 4 GB en el modo minimo. Con 8 GB: DiT 2B turbo y LM de 0.6B. Tambien corre en Mac (MPS) y en CPU, mas lento",
+      "so": [
+        "linux",
+        "windows",
+        "mac"
+      ],
+      "licencia": "MIT",
+      "comercial": "si",
+      "instalar": [
+        "uv sync",
+        "uv run acestep-api"
+      ],
+      "externo": "acemusic.ai (gratis, del mismo equipo) o el conector de Suno",
+      "cpu": true
+    },
+    {
+      "n": 16,
+      "clave": "anisora",
+      "nombre": "AniSora V3.2",
+      "url": "https://github.com/bilibili/Index-anisora",
+      "commit": "6cdce3a",
+      "etapa": "tomas",
+      "lo_mejor": "Las tomas fuertes de anime: entra un cuadro (o primero, medio y ultimo) y sale movimiento con estilo de serie. Tambien gira al personaje 360 grados para la hoja de modelo",
+      "vram_min_gb": 12,
+      "nota_hw": "12 GB con el paquete de V3.1 en ModelScope. V3.2 sale de Wan2.2 A14B y pide mucho mas. Sale a 16 fps, 81 cuadros son unos 5 s",
+      "so": [
+        "linux"
+      ],
+      "licencia": "Apache-2.0",
+      "comercial": "si",
+      "clip_max_s": 5.06,
+      "fps_nativo": 16,
+      "instalar": [
+        "cd anisoraV3.2",
+        "conda create -n wan_gpu python=3.10",
+        "conda activate wan_gpu",
+        "pip install -r requirements.txt"
+      ],
+      "pesos": [
+        "IndexTeam/Index-anisora (carpetas V3.1 y V3.2)"
+      ],
+      "externo": "Conector de Higgsfield (video de imagen a video) o renta de GPU",
+      "aviso": "El README de V3.2 menciona req-fastvideo.txt, pero ese archivo no esta en la carpeta: instala solo requirements.txt."
+    },
+    {
+      "n": 17,
+      "clave": "framepack",
+      "nombre": "FramePack",
+      "url": "https://github.com/lllyasviel/FramePack",
+      "commit": "97fe5db",
+      "etapa": "tomas",
+      "lo_mejor": "Planos largos y continuos desde una sola imagen, hasta 60 s, en una laptop",
+      "vram_min_gb": 6,
+      "nota_hw": "RTX 30, 40 o 50 con 6 GB. Baja mas de 30 GB de modelos. En una 4090 tarda de 1.5 a 2.5 s por cuadro; en laptop, de 4 a 8 veces mas",
+      "so": [
+        "linux",
+        "windows"
+      ],
+      "licencia": "Apache-2.0",
+      "comercial": "condicionado",
+      "aviso": "Usa un modelo base de HunyuanVideo: revisa su licencia y tu territorio antes de publicar comercialmente. Las webs framepack.co, .ai, .net y parecidas son falsas segun el autor.",
+      "clip_max_s": 60,
+      "fps_nativo": 30,
+      "instalar": [
+        "pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126",
+        "pip install -r requirements.txt",
+        "python demo_gradio.py"
+      ],
+      "externo": "Conector de Higgsfield"
+    },
+    {
+      "n": 18,
+      "clave": "wan22",
+      "nombre": "Wan2.2",
+      "url": "https://github.com/Wan-Video/Wan2.2",
+      "commit": "1ea34ff",
+      "etapa": "tomas",
+      "lo_mejor": "Escenarios y planos de ambiente con luz de cine, y personajes que hablan desde un audio (S2V) o copian tu actuacion grabada (Animate)",
+      "vram_min_gb": 8,
+      "nota_hw": "TI2V-5B: 24 GB con el repo, u 8 GB con ComfyUI y offload. A14B y S2V piden 80 GB en una sola GPU; Animate tambien es un modelo de 14B",
+      "so": [
+        "linux",
+        "windows"
+      ],
+      "licencia": "Apache-2.0",
+      "comercial": "si",
+      "clip_max_s": 5.05,
+      "fps_nativo": 24,
+      "instalar": [
+        "pip install -r requirements.txt",
+        "huggingface-cli download Wan-AI/Wan2.2-TI2V-5B --local-dir ./Wan2.2-TI2V-5B"
+      ],
+      "externo": "Conector de Higgsfield o renta de GPU"
+    },
+    {
+      "n": 19,
+      "clave": "layerdiffuse",
+      "nombre": "LayerDiffuse",
+      "url": "https://github.com/lllyasviel/sd-forge-layerdiffuse",
+      "commit": "b1e6651",
+      "etapa": "tomas",
+      "lo_mejor": "Personajes, utileria y magia con transparencia real: humo, vidrio, brillo y pelo que no se pueden recortar",
+      "vram_min_gb": null,
+      "nota_hw": "Extension de Stable Diffusion WebUI Forge sobre SDXL. El README no publica VRAM",
+      "so": [
+        "linux",
+        "windows"
+      ],
+      "licencia": "Apache-2.0",
+      "comercial": "condicionado",
+      "aviso": "Sin cambios desde agosto de 2024. La licencia del checkpoint de anime que cargues manda sobre la imagen.",
+      "instalar": [
+        "Instalar desde Forge: Extensions, Install from URL"
+      ],
+      "externo": "Modelo de imagen con fondo transparente o quitar fondo en el conector de Higgsfield"
+    },
+    {
+      "n": 20,
+      "clave": "video2x",
+      "nombre": "Video2X",
+      "url": "https://github.com/k4yt3x/video2x",
+      "commit": "7db9c18",
+      "etapa": "acabado",
+      "lo_mejor": "Escala a 4K con modelos hechos para anime y calcula cuadros intermedios solo donde conviene",
+      "vram_min_gb": 0,
+      "nota_hw": "Cualquier GPU con Vulkan y CPU con AVX2. Instalador en Windows, AppImage en Linux",
+      "so": [
+        "linux",
+        "windows"
+      ],
+      "licencia": "AGPL-3.0",
+      "comercial": "si",
+      "necesita_gpu": true,
+      "aviso": "La AGPL cubre el programa, no tu video.",
+      "instalar": [
+        "Descargar el instalador o AppImage: https://github.com/k4yt3x/video2x/releases/latest"
+      ],
+      "sin_clonar": true,
+      "externo": "Google Colab del proyecto o el escalador de video de Higgsfield"
+    }
+  ]
+}
