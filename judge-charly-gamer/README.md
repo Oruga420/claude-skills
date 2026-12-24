@@ -1,6 +1,8 @@
-# Judge Charly Gamer v1.0.0
+# Judge Charly Gamer v1.1.0
 
-Un solo skill para elegir motor y herramientas por tipo de juego, planear una primera versión jugable y pasarla por **Judge Charly Gamer** antes de construir. El juez devuelve **GO**, **REVISE** o **STOP**. El catálogo cita 20 repositorios públicos; no distribuye sus motores, plugins ni assets.
+Un solo skill para elegir motor y herramientas por tipo de juego, planear una primera versión jugable y pasarla por **Judge Charly Gamer** antes de construir. El juez devuelve **GO**, **REVISE** o **STOP**. El catálogo cita 21 repositorios públicos; no distribuye sus motores, plugins ni assets.
+
+**Nuevo:** [T3 Game Art Lab](references/t3-game-art-lab.md), QA opcional de Spine 4.2 y secuencias PNG con detección numérica y revisión de cambios acotada. No genera arte ni controla editores. Se activa con las features `spine-animation`, `spine-rig`, `2d-art-qa` o `vfx-png`; el router nunca instala ni ejecuta herramientas externas automáticamente.
 
 ## Instalar y probar
 

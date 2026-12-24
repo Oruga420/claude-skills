@@ -8,7 +8,7 @@ Critique the game plan as a skeptical playtester and shipping lead. Judge the ex
 | controls | What input produces what feedback? What fails at first touch/controller/keyboard? Pick a tuneable value and a success check. |
 | slice | What is the smallest honest win/loss/restart loop? Remove multiplayer, content pipelines and progression unless core to the hypothesis. |
 | feasibility | Can the team run the engine, version, renderer and export target? What is the first technical spike and what invalidates it? |
-| qa | Define a deterministic smoke run and a human playtest question; automation does not measure fun. Cover restart, input edge cases and failures. |
+| qa | Define a deterministic smoke run and a human playtest question; automation does not measure fun. Cover restart, input edge cases and failures. When Spine/2D art or PNG VFX QA is requested, require a scoped baseline-and-marks comparison, numeric findings, coverage gaps, actual runtime/target preview and human visual approval before handoff. Use T3 Game Art Lab only when its inputs and local prerequisites are verified. A numeric pass is not evidence of game feel. |
 | performance | Specify device and budget for frame time, memory and load; identify the first measurable bottleneck. |
 | accessibility | Identify input and contrast needs; check remapping, motion/flash reduction, sound-independent feedback and readable text as appropriate. |
 | rights | Check code, asset, model, music and redistribution terms separately. If unsure, choose a local original or placeholder. |

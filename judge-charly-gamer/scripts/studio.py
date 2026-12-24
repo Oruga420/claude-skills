@@ -57,6 +57,8 @@ def route(b):
         support.append("rapier")
     if "pixel-vfx" in features and dim == "2d":
         support.append("pixelfx")
+    if features & {"spine-animation", "spine-rig", "2d-art-qa", "vfx-png"}:
+        support.append("t3-game-art-lab")
     if dim == "3d" and features & {"characters", "mesh-generation"}:
         support.append(next((s for s in ("blender-director", "mcp-for-blender") if s in available), "blender-director"))
     for feature, specialist in [("mesh-generation","trellis"),("music","ace-step"),("wechat","dsh")]:

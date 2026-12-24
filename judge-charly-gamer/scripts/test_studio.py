@@ -26,6 +26,19 @@ class StudioTests(unittest.TestCase):
         self.assertEqual((r["engine"],r["specialist"]),("three","threejs-game-director"))
         self.assertEqual({x["name"]:x["available"] for x in r["support"]},{"playwright":False,"rapier":True})
 
+    def test_t3_art_qa_support_requires_explicit_feature_and_available_tool(self):
+        for feature in ("spine-animation", "spine-rig", "2d-art-qa", "vfx-png"):
+            for available in (BASE["available"], BASE["available"] + ["t3-game-art-lab"]):
+                r = route(dict(BASE, features=[feature], available=available))
+                self.assertEqual(r["engine"], "phaser")
+                self.assertEqual(r["state"], "ready-for-judge")
+                self.assertFalse(r["executes"])
+                self.assertEqual(r["support"].count({"name":"t3-game-art-lab","available":"t3-game-art-lab" in available}), 1)
+        r = route(dict(BASE, dimension="3d", available=["three","t3-game-art-lab"]))
+        self.assertNotIn("t3-game-art-lab", [x["name"] for x in r["support"]])
+        r = route(dict(BASE, dimension="3d", features=["vfx-png","2d-art-qa"], available=["three","t3-game-art-lab"]))
+        self.assertEqual(r["support"].count({"name":"t3-game-art-lab","available":True}), 1)
+
     def test_native_godot_prefer_one_bridge(self):
         r=route(dict(BASE,target="desktop",available=["godot","engine-guide","godot-ai"]))
         self.assertEqual((r["engine"],r["specialist"]),("godot","engine-guide"))

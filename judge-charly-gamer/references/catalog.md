@@ -1,6 +1,6 @@
-# Source catalog | v1.0.0
+# Source catalog | v1.1.0
 
-Twenty canonical GitHub repositories identified from the supplied post. Inspected README sections (up to 200 lines), license headers, and the relevant entrypoints/manifests listed below. The HEAD was resolved with Git on 2026-12-05, and all twenty README blob IDs were verified at that exact revision through the GitHub connector. The linked revisions are a reproducibility index, not proof that any runtime, paid service, export, model or upstream installer ran. No upstream code or assets are bundled.
+The original twenty canonical GitHub repositories identified from the supplied post. Inspected README sections (up to 200 lines), license headers, and the relevant entrypoints/manifests listed below. The HEAD was resolved with Git on 2026-12-05, and all twenty README blob IDs were verified at that exact revision through the GitHub connector. The linked revisions are a reproducibility index, not proof that any runtime, paid service, export, model or upstream installer ran. No upstream code or assets are bundled.
 
 ## 01. Donchitos/Claude-Code-Game-Studios
 **Inspiration only** · MIT. Use one-page brief → playable test → proceed/pivot/kill. Upstream commands and hooks assume Claude Code/Python; Chromium for observed play checks. Do not dispatch prototype command in Codex.
@@ -81,3 +81,7 @@ Twenty canonical GitHub repositories identified from the supplied post. Inspecte
 ## 20. rehan-remade/universal-modder
 **Authorized asset workflow only** · MIT code; rights of game/assets separate. Use texture/sheet sizing, export reproducibility, backups and first-party sanctioned mod routes. Full upstream bundle excluded from dispatch; no bypass/intrusion or offensive investigation.
 [Observed HEAD](https://github.com/rehan-remade/universal-modder/commit/a34eae75732d7fd5e7810abde188063e72829525) · [README](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/README.md) (blob `7d762b1320094badc207b435548becbc2f85a276`) · [LICENSE](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/LICENSE) · [skills/asset-pipeline/SKILL.md](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/skills/asset-pipeline/SKILL.md)
+
+## 21. tuantt-lab/t3-game-art-lab
+**Optional 2D asset QA** · MIT, Python 3.11+. Route only for explicit Spine animation/rig, 2D art review or rendered PNG VFX. Numeric checks on exported Spine 4.2 JSON/PNG; partial constraints, no beauty judgment or editor control. Review-only commands and exact limitations are in [T3 Game Art Lab integration](t3-game-art-lab.md). Observed 2026-12-24 at pinned revision; no code or assets bundled.
+[Observed HEAD](https://github.com/tuantt-lab/t3-game-art-lab/commit/e5024f264049bb57d0dd7100c109a57727a84e5e) · [README](https://github.com/tuantt-lab/t3-game-art-lab/blob/e5024f264049bb57d0dd7100c109a57727a84e5e/README.md) (blob `2bd21c09484b4f10ca75d2eac8e9a539567bf773`) · [LICENSE](https://github.com/tuantt-lab/t3-game-art-lab/blob/e5024f264049bb57d0dd7100c109a57727a84e5e/LICENSE) · [AI start](https://github.com/tuantt-lab/t3-game-art-lab/blob/e5024f264049bb57d0dd7100c109a57727a84e5e/docs/ai-start.md)
