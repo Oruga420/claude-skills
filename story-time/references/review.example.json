@@ -1,0 +1,17 @@
+{
+  "contract_sha256": "HASH_DEL_CONTRATO_CONGELADO",
+  "final_video": {"path": "final.mp4", "sha256": "HASH_DEL_EXPORT_REVISADO"},
+  "checks": {
+    "identity_all_scenes": "UNKNOWN",
+    "speaker_visual_match": "UNKNOWN",
+    "original_branding": "UNKNOWN",
+    "bong_owner_and_events": "UNKNOWN",
+    "voice_content": "UNKNOWN",
+    "audio_mix": "UNKNOWN",
+    "captions": "UNKNOWN",
+    "facts_and_scope": "UNKNOWN"
+  },
+  "evidence": [{"scene_id": "s1", "time_seconds": 0.0, "status": "UNKNOWN", "observation": "", "frame": {"path": "qa/frame-s1.png", "sha256": "HASH"}}],
+  "interval_reviews": [{"scene_id": "s1", "status": "UNKNOWN", "method": "", "observed_interval": []}],
+  "limits": "Documentar cobertura real. Un ejemplo no acredita revisión ni permite cambiar UNKNOWN a PASS sin observar el export."
+}

@@ -1,0 +1,23 @@
+{
+  "fps": 30, "width": 1080, "height": 1920, "totalFrames": 330,
+  "scenes": [
+    {"id": "s1", "kind": "hook", "start": 0, "frames": 120, "voice": "voice/s1.mp3", "voiceOffset": 30,
+     "words": [{"w": "Hashtag", "s": 0.05, "e": 0.5}, {"w": "StoryTime,", "s": 0.55, "e": 1.3}, {"w": "con", "s": 1.4, "e": 1.55}, {"w": "Profe", "s": 1.6, "e": 1.95}, {"w": "Oruga.", "s": 2.0, "e": 2.5}],
+     "plate": null, "plateRate": 1.0, "logo": false},
+    {"id": "s2", "kind": "example", "start": 120, "frames": 90, "voice": "voice/s2.mp3", "voiceOffset": 0,
+     "words": [{"w": "Y", "s": 0.05, "e": 0.15}, {"w": "entonces", "s": 0.2, "e": 0.6}, {"w": "pasó", "s": 0.65, "e": 1.0}, {"w": "algo.", "s": 1.05, "e": 1.4}, {"w": "¡Algo", "s": 1.6, "e": 1.9}, {"w": "grande!", "s": 1.95, "e": 2.4}],
+     "plate": "plates/p1.mp4", "plateRate": 1.0, "logo": false},
+    {"id": "s3", "kind": "outro", "start": 210, "frames": 120, "voice": "voice/s3.mp3", "voiceOffset": 0,
+     "words": [{"w": "Esto", "s": 0.05, "e": 0.3}, {"w": "fue", "s": 0.35, "e": 0.5}, {"w": "StoryTime,", "s": 0.55, "e": 1.3}, {"w": "con", "s": 1.4, "e": 1.55}, {"w": "Profe", "s": 1.6, "e": 1.95}, {"w": "Oruga.", "s": 2.0, "e": 2.5}],
+     "plate": null, "plateRate": 1.0, "logo": true}
+  ],
+  "holds": [[0, 30], [285, 330]],
+  "sfx": [],
+  "music": {"file": "music.mp3", "volume": 0.12},
+  "copy": {
+    "plate": "STORYTIME · EP 00",
+    "s1": {"hashtag": "#StoryTime", "name": "Profe Oruga"},
+    "s2": {"stamps": ["ALGO", "GRANDE!"]},
+    "s3": {"hashtag": "#StoryTime", "name": "Profe Oruga"}
+  }
+}

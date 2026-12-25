@@ -1,0 +1,65 @@
+{
+  "instructions": "Preferir scripts/check_storytime.py init /ruta/storytime-contract.json para cargar hashes actuales y luego completar solo tras revisión real.",
+  "schema_version": 1,
+  "skill_sha256": "REEMPLAZAR_CON_HASH_ACTUAL",
+  "read_complete": false,
+  "characters": {
+    "juka": {
+      "role": "assistant",
+      "avatar": "cloud-2d",
+      "reference": {
+        "path": "RUTA_DEL_MANIFIESTO",
+        "sha256": "HASH"
+      },
+      "visually_reviewed": false
+    },
+    "oruga": {
+      "role": "user",
+      "avatar": "caterpillar-guayabera",
+      "reference": {
+        "path": "RUTA_DEL_MANIFIESTO",
+        "sha256": "HASH"
+      },
+      "visually_reviewed": false
+    }
+  },
+  "assets": [
+    {
+      "id": "oruga-logo",
+      "owner": "oruga",
+      "path": "assets/logo.png",
+      "sha256": "HASH_DEL_ARCHIVO"
+    }
+  ],
+  "branding": {
+    "hashtag": "#StoryTime",
+    "logo_asset_id": "oruga-logo",
+    "intro": "Hashtag StoryTime, con Profe Oruga.",
+    "outro": "Esto fue StoryTime, con Profe Oruga."
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "speaker": "juka",
+      "visible": [
+        "juka"
+      ],
+      "line": "Soy Juka, el dot del Oruga.",
+      "juka_self_intro": true,
+      "events": []
+    }
+  ],
+  "preflight_checks": {
+    "visual_reference_match": "UNKNOWN",
+    "casting_matches_characters": "UNKNOWN",
+    "branding_matches_reference": "UNKNOWN",
+    "instructions_and_permissions_checked": "UNKNOWN"
+  },
+  "video_spec": {
+    "width": 1080,
+    "height": 1920,
+    "duration_min": 38,
+    "duration_max": 90,
+    "audio_required": true
+  }
+}

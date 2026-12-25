@@ -1,0 +1,17 @@
+{
+  "model": "seedance_2_5",
+  "common": {"aspect_ratio": "9:16", "resolution": "1080p", "generate_audio": false},
+  "negative_suffix": "No text, no letters, no numbers, no signs, no logos, no watermarks, no people, no faces, no hands.",
+  "plates": [
+    {"id": "p1", "scenes": ["s2", "s3"], "references": [],
+     "prompt": "Vertical 9:16 macro shot inside a dark workshop at night. A vintage analog control console with olive-green painted steel, brass rotary dials and chrome toggle switches, each with a small warm amber indicator lamp. The switches flip and the dials turn by themselves, one after another along the row, as if an invisible operator were configuring a machine; each lamp blinks on as its control settles. Slow continuous dolly move along the row of controls, shallow depth of field, dust floating in one warm key light, deep espresso-brown shadows, anamorphic lens character, fine film grain."},
+    {"id": "p2", "scenes": ["s4"], "references": [],
+     "prompt": "Vertical 9:16. An endless column of blank glowing rectangular cards, soft and blurred like abstract posts with no readable content, drifting upward through dark espresso-brown space. A thin horizontal amber scanning beam sweeps down through them; the cards it touches fade to dull grey, until one single card flares bright amber, breaks out of the column and rushes toward the camera, filling the frame with warm light and a burst of sparks. Fast push-in at the end, fine film grain."},
+    {"id": "p3", "scenes": ["s5"], "references": ["guayabera_estiloguayabera_2025_main.png"],
+     "prompt": "Vertical 9:16, night, a worn wooden desk under a warm brass desk lamp. A smartphone lies face up, its screen a soft blank amber glow with no interface, and it buzzes and hops slightly on the wood with each incoming call, the glow pulsing. Behind it, out of focus, a crisp white guayabera shirt with vertical pleats and four pockets hangs on the back of a wooden chair, matching the reference image. Slow handheld push-in, shallow depth of field, olive and espresso tones, practical light only, fine film grain."},
+    {"id": "p4", "scenes": ["s6"], "references": [],
+     "prompt": "Vertical 9:16 extreme close-up of an old analog pressure gauge with a brass bezel and a cream dial face carrying only abstract tick marks. The needle trembles at rest, then swings hard across the whole dial through an amber band and pins at the far end, vibrating, while thin steam wisps curl past the glass. Warm amber light, espresso-brown background, shallow depth of field, slow push-in, fine film grain."},
+    {"id": "p5", "scenes": ["s7"], "references": [],
+     "prompt": "Vertical 9:16, a dark archive room. A heavy olive-green metal filing cabinet drawer slides fast and slams shut toward the camera, a burst of dust rising into a single warm amber light beam, the hanging lamp above swinging slightly after the impact. Locked-off camera with a short shake on the slam, deep shadows, fine film grain."}
+  ]
+}

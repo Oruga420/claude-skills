@@ -1,0 +1,14 @@
+interface:
+  display_name: StoryTime Profe Oruga
+  short_description: Identidad, producción y revisión de StoryTime
+  default_prompt: Usa $story-time para crear un episodio conservando las identidades
+    de Juka y Oruga.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

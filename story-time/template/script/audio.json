@@ -1,0 +1,20 @@
+{
+  "music": {
+    "prompt": "Instrumental beat for a vertical storytime video, describe tempo, mood, instruments and the arc (build, groove, drop for the reveal, warm resolve). No vocals.",
+    "volume": 0.12
+  },
+  "sfx": [
+    {"id": "impact", "prompt": "deep cinematic boom impact with a short reverse whoosh leading into it", "seconds": 2.0},
+    {"id": "whoosh", "prompt": "fast airy whoosh transition", "seconds": 1.0},
+    {"id": "stamp", "prompt": "rubber stamp hitting paper on a wooden desk, single thud", "seconds": 0.8},
+    {"id": "riser", "prompt": "short warm riser ending in a soft cymbal hit", "seconds": 2.0}
+  ],
+  "sfx_volume": 0.5,
+  "placements": [
+    {"sfx": "impact", "scene": "s1", "cue": "StoryTime"},
+    {"sfx": "stamp", "scene": "s2", "cue": "pasó"},
+    {"sfx": "stamp", "scene": "s2", "cue": "grande"}
+  ],
+  "whoosh_every_scene": "whoosh",
+  "riser_before_end": {"sfx": "riser", "frames": 60}
+}

@@ -1,0 +1,12 @@
+{
+  "number": 0,
+  "slug": "example",
+  "title": "Template episode",
+  "out_name": "storytime-ep00",
+  "aspect": "9:16",
+  "language": "es",
+  "spend_cap_credits": 850,
+  "max_rerolls": 2,
+  "allowed_models": ["seedance_2_5", "gpt_image_2_5"],
+  "duration_s": [38, 90]
+}

@@ -1,0 +1,577 @@
+{
+  "version": 1,
+  "source_video": {
+    "path": "storytime-reference/StoryTime-Mythos-31-Escenas-V2.mp4",
+    "sha256": "a3d2ba14bf19bcf73479440f93022edc9da755edb5910c21e77847ada882c32a",
+    "duration_seconds": 133.321333
+  },
+  "identity": {
+    "Juka": "Nube blanca 2D con boina negra: dot del Oruga",
+    "Oruga": "Usuario: oruga negra con lentes, barba, rodete y guayabera blanca"
+  },
+  "verification": {
+    "method": "Inspección visual del video completo muestreado cada 4 s; intro cada 0,25 s y referencias raster",
+    "events": "Contacto bong ~1,5–4,5 s; separación ~4,5–5 s; expulsiones con gestos y acentos de tos ~5,25–6,4 s",
+    "limits": "Tos clasificada visualmente, no por audio. No se verificó una exhalación neutra independiente. Las referencias y clips históricos conservan su fondo; los transparentes son juka/ y oruga/. Tiempos PNG son los solicitados a ffmpeg por el extractor, mientras los clips usan rangos exactos de frames.",
+    "clip_precision": "Source_seconds are offsets from first displayed video frame. Source has nonzero container PTS; extraction uses exact frame indices, reset PTS. All output decoded frames verified identical by framemd5."
+  },
+  "files": [
+    {
+      "path": "clips/oruga-bong-exhalacion-tos.mp4",
+      "sha256": "830442bdb810d897c31ee251bc679d408e691d8d45b0e4873f2233691aa606d5",
+      "bytes": 3818471,
+      "source": "storytime-reference/StoryTime-Mythos-31-Escenas-V2.mp4",
+      "source_seconds": [
+        4.5,
+        6.5
+      ],
+      "source_sha256": "a3d2ba14bf19bcf73479440f93022edc9da755edb5910c21e77847ada882c32a",
+      "video": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "audio": false,
+        "alpha": false,
+        "encoding": "H.264 lossless CRF 0; exact frame trim; no visual edits",
+        "loop_seamless": false,
+        "verified_pixel_identity": "Every decoded frame matches the corresponding original frame by framemd5.",
+        "duration_seconds": 2.0
+      },
+      "observations": "Retira bong; humo expulsado con gestos de tos",
+      "role": "bong",
+      "source_frame_range": {
+        "start_inclusive": 108,
+        "end_exclusive": 156
+      }
+    },
+    {
+      "path": "clips/oruga-bong-inhalacion.mp4",
+      "sha256": "f70bb50090a006d667bc3cc73f630d179389fb1ec7dfb1f43ec435bab6eae40d",
+      "bytes": 6944281,
+      "source": "storytime-reference/StoryTime-Mythos-31-Escenas-V2.mp4",
+      "source_seconds": [
+        1.5,
+        4.5
+      ],
+      "source_sha256": "a3d2ba14bf19bcf73479440f93022edc9da755edb5910c21e77847ada882c32a",
+      "video": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "audio": false,
+        "alpha": false,
+        "encoding": "H.264 lossless CRF 0; exact frame trim; no visual edits",
+        "loop_seamless": false,
+        "verified_pixel_identity": "Every decoded frame matches the corresponding original frame by framemd5.",
+        "duration_seconds": 3.0
+      },
+      "observations": "Bong en boca e inhalación representada",
+      "role": "bong",
+      "source_frame_range": {
+        "start_inclusive": 36,
+        "end_exclusive": 108
+      }
+    },
+    {
+      "path": "clips/oruga-bong-secuencia-original.mp4",
+      "sha256": "d4bc8603592ea3ec769bd952dc4010c60a4e5d24b5bf83c9e91f04f4419ba5b9",
+      "bytes": 11883233,
+      "source": "storytime-reference/StoryTime-Mythos-31-Escenas-V2.mp4",
+      "source_seconds": [
+        0,
+        7.75
+      ],
+      "source_sha256": "a3d2ba14bf19bcf73479440f93022edc9da755edb5910c21e77847ada882c32a",
+      "video": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "audio": false,
+        "alpha": false,
+        "encoding": "H.264 lossless CRF 0; exact frame trim; no visual edits",
+        "loop_seamless": false,
+        "verified_pixel_identity": "Every decoded frame matches the corresponding original frame by framemd5.",
+        "duration_seconds": 7.75
+      },
+      "observations": "Introducción íntegra antes del cambio a contenido",
+      "role": "bong",
+      "source_frame_range": {
+        "start_inclusive": 0,
+        "end_exclusive": 186
+      }
+    },
+    {
+      "path": "index.html",
+      "sha256": "ee0d224e092057acd50acaa3fe36ca935a759e514af1738c6650ea4ee2af6a69",
+      "bytes": 2320,
+      "source": "sheets/; clips/",
+      "source_seconds": null,
+      "observations": "Índice de revisión offline",
+      "role": "reference"
+    },
+    {
+      "path": "references/hashtag-storytime-crop.png",
+      "sha256": "c8f57866e54bff2f01f716a0ccf24f4e0abe9e7a8acc655768780badc96134de",
+      "bytes": 58478,
+      "source": "storytime-skill-evidence/oruga-original.png",
+      "source_seconds": 2,
+      "source_sha256": "1b2b37ce9cb79ca3e26d1166e2b54fc9478e7d58cb2fdb45b57ff30271664eeb",
+      "observations": "Hashtag raster original; x=90,y=850,w=535,h=92",
+      "role": "hashtag",
+      "source_time_basis": "Tiempo solicitado a ffmpeg -ss por el extractor del fotograma padre; no índice exacto de frame. Crops heredan el tiempo de ese PNG."
+    },
+    {
+      "path": "references/juka-native-crop.png",
+      "sha256": "3b670dffede0b4af0855c8c75b9dc6cb395fff5941f0359bcca3f57500363d30",
+      "bytes": 20117,
+      "source": "storytime-skill-evidence/juka-original.png",
+      "source_seconds": 18,
+      "source_sha256": "bda09e17783b53dcbc2a8b49d9cac2edba9f50e03f338e7d747c9f4616215e8f",
+      "observations": "Crop nativo de Juka; x=520,y=20,w=104,h=110",
+      "role": "juka",
+      "source_time_basis": "Tiempo solicitado a ffmpeg -ss por el extractor del fotograma padre; no índice exacto de frame. Crops heredan el tiempo de ese PNG."
+    },
+    {
+      "path": "references/juka-original.png",
+      "sha256": "bda09e17783b53dcbc2a8b49d9cac2edba9f50e03f338e7d747c9f4616215e8f",
+      "bytes": 485852,
+      "source": "storytime-skill-evidence/juka-original.png",
+      "source_seconds": 18,
+      "source_sha256": "bda09e17783b53dcbc2a8b49d9cac2edba9f50e03f338e7d747c9f4616215e8f",
+      "observations": "Referencia histórica completa de Juka",
+      "role": "juka",
+      "source_time_basis": "Tiempo solicitado a ffmpeg -ss por el extractor del fotograma padre; no índice exacto de frame. Crops heredan el tiempo de ese PNG."
+    },
+    {
+      "path": "references/juka-reference-crop.png",
+      "sha256": "95836191cd562d64582f7802f7c67a9515ed3991696f1c7500910334a6e89f20",
+      "bytes": 158512,
+      "source": "fable-story/revision-identidad/juka-reference-crop.png",
+      "source_seconds": 18,
+      "source_sha256": "95836191cd562d64582f7802f7c67a9515ed3991696f1c7500910334a6e89f20",
+      "observations": "Recorte histórico ampliado; no aporta detalle nativo nuevo",
+      "role": "juka",
+      "source_time_basis": "Tiempo solicitado a ffmpeg -ss por el extractor del fotograma padre; no índice exacto de frame. Crops heredan el tiempo de ese PNG."
+    },
+    {
+      "path": "references/oruga-logo-crop.png",
+      "sha256": "2d1546df058fcb071d303f2700b44ae951db323cff0803c5eefc227794ac0b47",
+      "bytes": 334744,
+      "source": "storytime-skill-evidence/oruga-original.png",
+      "source_seconds": 2,
+      "source_sha256": "1b2b37ce9cb79ca3e26d1166e2b54fc9478e7d58cb2fdb45b57ff30271664eeb",
+      "observations": "Logo completo recortado; x=0,y=275,w=720,h=680",
+      "role": "logo",
+      "source_time_basis": "Tiempo solicitado a ffmpeg -ss por el extractor del fotograma padre; no índice exacto de frame. Crops heredan el tiempo de ese PNG."
+    },
+    {
+      "path": "references/oruga-original.png",
+      "sha256": "1b2b37ce9cb79ca3e26d1166e2b54fc9478e7d58cb2fdb45b57ff30271664eeb",
+      "bytes": 357227,
+      "source": "storytime-skill-evidence/oruga-original.png",
+      "source_seconds": 2,
+      "source_sha256": "1b2b37ce9cb79ca3e26d1166e2b54fc9478e7d58cb2fdb45b57ff30271664eeb",
+      "observations": "Referencia histórica completa del Oruga",
+      "role": "oruga",
+      "source_time_basis": "Tiempo solicitado a ffmpeg -ss por el extractor del fotograma padre; no índice exacto de frame. Crops heredan el tiempo de ese PNG."
+    },
+    {
+      "path": "sheets/juka-character-sheet.svg",
+      "sha256": "792bd63bb0d070c435425db741f6715313ad8d07370f7fe9c6f669ed6ada0e61",
+      "bytes": 861283,
+      "source": "references/juka-reference-crop.png; references/juka-original.png",
+      "source_seconds": null,
+      "observations": "Character sheet con raster embebido y etiquetas",
+      "role": "sheet"
+    },
+    {
+      "path": "sheets/oruga-logo-hashtag-sheet.svg",
+      "sha256": "c2356eef6f4535b1c38dea3f177594b440c38bb1f7b05c8c2d38c555b22875ff",
+      "bytes": 526209,
+      "source": "references/oruga-logo-crop.png; references/hashtag-storytime-crop.png",
+      "source_seconds": null,
+      "observations": "Sheet del logo y hashtag originales",
+      "role": "sheet"
+    },
+    {
+      "path": "juka-character-sheet.html",
+      "sha256": "010065de6cb28664ac45c710300443df3064767a5f27795165e7b813c9cbddba",
+      "bytes": 312,
+      "role": "sheet",
+      "source": "sheets/juka-character-sheet.svg",
+      "source_seconds": null,
+      "observations": "Standalone HTML containing the SVG sheet and intact embedded raster references."
+    },
+    {
+      "path": "oruga-brand-sheet.html",
+      "sha256": "56e53fcfaa2952436340a36ed351571cd478df6e4e891f20abe4b670455a524f",
+      "bytes": 316,
+      "role": "sheet",
+      "source": "sheets/oruga-logo-hashtag-sheet.svg",
+      "source_seconds": null,
+      "observations": "Standalone HTML containing the SVG sheet and intact embedded raster references."
+    },
+    {
+      "path": "sheets/juka-character-sheet.png",
+      "sha256": "a404b26712e8a2ce630731c50dd4789bc44ffe09786e3557dff81f131037eea8",
+      "bytes": 232104,
+      "role": "sheet",
+      "source": "sheets/juka-character-sheet.svg",
+      "source_sha256": "792bd63bb0d070c435425db741f6715313ad8d07370f7fe9c6f669ed6ada0e61",
+      "source_seconds": null,
+      "observations": "Render PNG 1400×1000 del SVG code-native, usando librsvg/Cairo local. Revisado visualmente: texto y referencias completos, sin cortes. No reinterpreta personajes."
+    },
+    {
+      "path": "sheets/oruga-logo-hashtag-sheet.png",
+      "sha256": "21ab230acd8eb2ffdb2231cda175bdee7669b8a995996693ccbb72170118099d",
+      "bytes": 228232,
+      "role": "sheet",
+      "source": "sheets/oruga-logo-hashtag-sheet.svg",
+      "source_sha256": "c2356eef6f4535b1c38dea3f177594b440c38bb1f7b05c8c2d38c555b22875ff",
+      "source_seconds": null,
+      "observations": "Render PNG 1400×1000 del SVG code-native, usando librsvg/Cairo local. Revisado visualmente: texto y referencias completos, sin cortes. No reinterpreta personajes."
+    },
+    {
+      "path": "fonts/Anton-Regular.ttf",
+      "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+      "bytes": 170812,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Tipografía libre (SIL OFL); licencia incluida en fonts/",
+      "role": "font"
+    },
+    {
+      "path": "fonts/Caprasimo-Regular.ttf",
+      "sha256": "786ab84ee787d40df55be78cb4361e485a1c6687195cbcccf3538cb5e46ced90",
+      "bytes": 41660,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Tipografía libre (SIL OFL); licencia incluida en fonts/",
+      "role": "font"
+    },
+    {
+      "path": "fonts/Montserrat-Variable.ttf",
+      "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "bytes": 744936,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Tipografía libre (SIL OFL); licencia incluida en fonts/",
+      "role": "font"
+    },
+    {
+      "path": "fonts/OFL-Anton.txt",
+      "sha256": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
+      "bytes": 4484,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Tipografía libre (SIL OFL); licencia incluida en fonts/",
+      "role": "font"
+    },
+    {
+      "path": "fonts/OFL-Caprasimo.txt",
+      "sha256": "755d165efdbad1ad4a7840aa1f2484b0111627993e162bdcfb25fb2c277db955",
+      "bytes": 4403,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Tipografía libre (SIL OFL); licencia incluida en fonts/",
+      "role": "font"
+    },
+    {
+      "path": "fonts/OFL-Montserrat.txt",
+      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "bytes": 4400,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Tipografía libre (SIL OFL); licencia incluida en fonts/",
+      "role": "font"
+    },
+    {
+      "path": "hashtags/alertatech-blanco.png",
+      "sha256": "e303a052a833af0bd0fae30936349e1419ac9a9586843d7ccf45198788e47a6d",
+      "bytes": 14277,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/alertatech-lockup.png",
+      "sha256": "668bc0421c76169cde8675c03ea93a92cbe9ed808fdf9a38f45e12362ec5e0ce",
+      "bytes": 377402,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Lockup: logo original del Oruga recortado (y<580, sin redibujar) + hashtag derivado + subtítulo",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/alertatech.png",
+      "sha256": "9448ae27e380f998423bf329da2fd3665217d11dbe45443eb073ef74916c8bf6",
+      "bytes": 14277,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/alertatech.svg",
+      "sha256": "d08cd6e306372fde623cd50477574024d4dfc8393d0f2f8decc8fe047a4e681c",
+      "bytes": 23215,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/aprendiendoensesh-blanco.png",
+      "sha256": "f467d1973ffbfa231d61d3b720bac19dc82986b607eccb095847afe6ae976128",
+      "bytes": 21602,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/aprendiendoensesh-lockup.png",
+      "sha256": "84e317333e29803ca09c602c99351545a7b4a89516303e4f9d85d42a6798bcfd",
+      "bytes": 389299,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Lockup: logo original del Oruga recortado (y<580, sin redibujar) + hashtag derivado + subtítulo",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/aprendiendoensesh.png",
+      "sha256": "c88e840ce8fa33ca79477417c5f38f06213d520cf42512e0af6db73201df8671",
+      "bytes": 21602,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/aprendiendoensesh.svg",
+      "sha256": "466931750cc2943195bf98a6bc6efb79d9b2cdb2da3ed64f89c030f3c5855235",
+      "bytes": 41848,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/con-sesh-badge.png",
+      "sha256": "22383f5a4d142197954d8427229957e672f234948a442ae98e39419a4c6395bb",
+      "bytes": 11278,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Sello 'con Sesh' derivado: Montserrat + Caprasimo; no es un logo histórico",
+      "role": "brand"
+    },
+    {
+      "path": "hashtags/con-sesh-blanco.png",
+      "sha256": "8d3869bd4c8740f8f3c5e1ee4eba48a2523428a6a1c60f102243b95446dda121",
+      "bytes": 15593,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Sello 'con Sesh' derivado: Montserrat + Caprasimo; no es un logo histórico",
+      "role": "brand"
+    },
+    {
+      "path": "hashtags/con-sesh-caps.png",
+      "sha256": "f1b271f5c02b6c2fd784d55d5107fdf06928c724afdd91e7d894fe304576cbc4",
+      "bytes": 4848,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Sello 'con Sesh' derivado: Montserrat + Caprasimo; no es un logo histórico",
+      "role": "brand"
+    },
+    {
+      "path": "hashtags/con-sesh-caps.svg",
+      "sha256": "87ab0d464d53dacf8b9725f2a14d967ff5f02991306f8e859f0c1d52c487c12d",
+      "bytes": 6198,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Sello 'con Sesh' derivado: Montserrat + Caprasimo; no es un logo histórico",
+      "role": "brand"
+    },
+    {
+      "path": "hashtags/con-sesh.png",
+      "sha256": "2e1fd8129807077c913fe7bb545efdd0c2f1fc6d407e1fe188484891e135b162",
+      "bytes": 15816,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Sello 'con Sesh' derivado: Montserrat + Caprasimo; no es un logo histórico",
+      "role": "brand"
+    },
+    {
+      "path": "hashtags/con-sesh.svg",
+      "sha256": "c7c8d8e32194dedc40a02b92d1714144073b0d774ddb42f2eac7ac0c4efb5233",
+      "bytes": 14265,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Sello 'con Sesh' derivado: Montserrat + Caprasimo; no es un logo histórico",
+      "role": "brand"
+    },
+    {
+      "path": "hashtags/index.html",
+      "sha256": "959a82fb339cd30e481789ac57f97ab11532e815e7056da654151aae477be7d3",
+      "bytes": 4508,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Especificación o índice de revisión de hashtags",
+      "role": "reference"
+    },
+    {
+      "path": "hashtags/mientrastantoentech-blanco.png",
+      "sha256": "0e4730f4c45165e239f0d02b686fd74b1efba970b027e86dc7bf168ebe72fa8a",
+      "bytes": 22892,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/mientrastantoentech-lockup.png",
+      "sha256": "1aba858ef982cbd326fa6a81af79f6ea36ca5d212dea61194f59a093536839da",
+      "bytes": 386980,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Lockup: logo original del Oruga recortado (y<580, sin redibujar) + hashtag derivado + subtítulo",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/mientrastantoentech.png",
+      "sha256": "c56e4a339404eabc727d455ba3701f12b8ed8b664da52a2d2cebb57167c1f8b0",
+      "bytes": 22892,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/mientrastantoentech.svg",
+      "sha256": "535216ed1c170c3c85de1b3da4f41aa2cec48e9078295fdd5dc7886f01b285ee",
+      "bytes": 44623,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/pontetrucha-blanco.png",
+      "sha256": "b4402275427c879b33a24e0910b4885b5edb8541e318a4f3d27e288f5da19780",
+      "bytes": 16442,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/pontetrucha-lockup.png",
+      "sha256": "365b88ac27b1fb69d5fc6ea0612bc747cae505c26d5cfadaf3400b2ab78ca3ee",
+      "bytes": 389712,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Lockup: logo original del Oruga recortado (y<580, sin redibujar) + hashtag derivado + subtítulo",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/pontetrucha.png",
+      "sha256": "34c5ed82366024905eefd20aae85bb110ad67e7763fc90cd8d5a54ac9644479a",
+      "bytes": 16442,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/pontetrucha.svg",
+      "sha256": "a59aee92aadd4ca104129abb2bf0bb246d05d80b54ca849648272e1c17897635",
+      "bytes": 25220,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/seshideas-blanco.png",
+      "sha256": "e620464e82342a82ff3068d696a0d202d097f5ec655ed3e19a328f62823be818",
+      "bytes": 13405,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/seshideas-lockup.png",
+      "sha256": "2235bc8f85fa46d02d834829e7f5d5b6484e1cd6f73b6c37fcf0efb895ed4277",
+      "bytes": 375929,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Lockup: logo original del Oruga recortado (y<580, sin redibujar) + hashtag derivado + subtítulo",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/seshideas.png",
+      "sha256": "f3da185d8ce5f9c82ab265064c146fb557c873597df952b2423b1b8677238ac1",
+      "bytes": 13405,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/seshideas.svg",
+      "sha256": "b1b9f7fa6e20b01d7ccf29bd98bf20672a0b8a26333ad4d537cf1fe9e521a006",
+      "bytes": 24421,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Hashtag derivado con Caprasimo; NO es el raster original de #StoryTime",
+      "role": "hashtag"
+    },
+    {
+      "path": "hashtags/spec.json",
+      "sha256": "3f74436de23b9842d993202c526358bad70f8480f668ae51f9c371e9fb1bfb41",
+      "bytes": 2027,
+      "source": "scripts/make_hashtag_assets.py",
+      "source_seconds": null,
+      "observations": "Especificación o índice de revisión de hashtags",
+      "role": "reference"
+    },
+    {
+      "path": "juka/juka.png",
+      "sha256": "e968734097a8d3be760355a18eb18bf283cdccde31f16c26ddced5f02925cfff",
+      "bytes": 336226,
+      "source": "Kit de episodios, jmic/juka_cut.png",
+      "source_seconds": null,
+      "observations": "Recorte transparente 774x757. Se quitó un residuo negro de ~10x25 px pegado al borde derecho y se rehízo ese tramo del contorno.",
+      "role": "juka"
+    },
+    {
+      "path": "juka/juka.py",
+      "sha256": "4085e14a0f9d50b83881f1a6f1b4e05fa505f636aa07e519fdec4c24d7e989e6",
+      "bytes": 7917,
+      "source": "Portado de jmic.py del kit de episodios",
+      "source_seconds": null,
+      "observations": "Boca, parpadeo y micrófono dibujados en código sobre juka.png.",
+      "role": "rig"
+    },
+    {
+      "path": "oruga/oruga.png",
+      "sha256": "6b25f5b7407c5acbea619744890a55427ce3378e1199a1e67e21cefe942ad30b",
+      "bytes": 343286,
+      "source": "Kit de episodios, navi/oruga_ref.png 1900x1480",
+      "source_seconds": null,
+      "observations": "Oruga sin fondo, círculos ni hashtag, 1452x1304. Piel y lentes en crema #F2EADD; se borraron puntos de papel dentro de la cara. Paleta de 256 colores; la versión a color completo va en el paquete sesh-assets.",
+      "role": "oruga"
+    },
+    {
+      "path": "oruga/oruga-contorno.png",
+      "sha256": "f9f6456d948259737a48cd93f4f6d8a5666ab96c5a17eae11321ae3b96145577",
+      "bytes": 361191,
+      "source": "oruga/oruga.png",
+      "source_seconds": null,
+      "observations": "Mismo dibujo con contorno crema de 14 px para fondos oscuros; paleta de 256 colores.",
+      "role": "oruga"
+    }
+  ]
+}

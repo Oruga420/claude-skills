@@ -1,0 +1,18 @@
+{
+  "voice": "",
+  "model": "eleven_v4",
+  "source": "sources/brief.md",
+  "remap": {},
+  "stt_aliases": {"storytime": ["storytime", "story time", "estoritaim"], "oruga": ["oruga"]},
+  "scenes": [
+    {"id": "s1", "kind": "hook", "plate": null,
+     "narration": "Hashtag StoryTime, con Profe Oruga.",
+     "cues": ["StoryTime", "Oruga"]},
+    {"id": "s2", "kind": "example", "plate": "p1",
+     "narration": "Y entonces pasó algo. ¡Algo grande!",
+     "cues": ["pasó", "grande"]},
+    {"id": "s3", "kind": "outro", "plate": null,
+     "narration": "Esto fue StoryTime, con Profe Oruga.",
+     "cues": ["StoryTime", "Oruga"]}
+  ]
+}

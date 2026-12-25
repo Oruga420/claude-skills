@@ -21,7 +21,7 @@
 
 meta:
   version: 1
-  total_skills: 111
+  total_skills: 112
   maintainer: Oruga420
   read_before_use: true
   tip: >
@@ -1015,6 +1015,23 @@ skills:
       - "Hazme un corto de anime de 30 segundos con mi personaje" -> estudio-anime
       - "Crea el opening de mi serie con letra en español" -> estudio-anime
       - "Pasa estas 3 páginas de mi manga a anime" -> manga-a-anime
+
+  - name: story-time
+    folder: story-time/
+    activation: /story-time
+    category: integrations
+    triggers: ["#StoryTime", "hazme un storytime", "episodio de Profe Oruga", "video con Juka", "#AprendiendoEnSesh", "#MientrasTantoEnTech", "#AlertaTech", "#SeshIdeas", "#PonteTrucha", "intro del bong"]
+    use_when: >
+      Create or fix an episode of the Sesh series with Profe Oruga (the black
+      caterpillar in a guayabera) and Juka (the white 2D cloud with a beret).
+      Includes transparent characters, series logos, the original intro clips and
+      assets/juka/juka.py to lip-sync Juka to a voice track, plus checks that the
+      characters are never swapped or redrawn.
+    avoid_when: Explaining the current conversation (use ruche) or an anime with other characters (use estudio-anime).
+    examples:
+      - "Hazme un #AprendiendoEnSesh sobre agentes" -> story-time
+      - "Pon a Juka a hablar con este audio" -> story-time
+      - "Explícame esta conversación en video" -> ruche
 
   - name: sesh-3d-print
     folder: sesh-3d-print/

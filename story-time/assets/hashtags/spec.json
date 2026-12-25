@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "notes": "Fuente de verdad para hashtags y sellos de la serie. #StoryTime conserva su raster original; el resto son derivados con Caprasimo (OFL). Regenerar con scripts/make_hashtag_assets.py.",
+  "colors": {"ink": "#161412", "cream": "#F4ECDF", "orange": "#E8743B", "brown": "#786854", "logo_beige": "#F4E6D0"},
+  "fonts": {
+    "caprasimo": {"file": "Caprasimo-Regular.ttf", "uso": "hashtags y la palabra Sesh"},
+    "montserrat": {"file": "Montserrat-Variable.ttf", "uso": "subtítulos (peso 900) y 'con' (peso 800)"},
+    "anton": {"file": "Anton-Regular.ttf", "uso": "titulares dentro de los videos"}
+  },
+  "logo_crop_bottom": 580,
+  "hashtags": [
+    {"slug": "storytime", "text": "#StoryTime", "sub": "CON PROFE ORUGA", "voz": "Hashtag StoryTime, con Profe Oruga.", "uso": "Historias", "original_raster": "references/hashtag-storytime-crop.png"},
+    {"slug": "aprendiendoensesh", "text": "#AprendiendoEnSesh", "sub": "CON EL PROFE ORUGA Y JUKA", "voz": "Hashtag Aprendiendo en Sesh, con el Profe Oruga y Juka.", "uso": "Explicaciones; abre con el bong del Oruga y el hashtag"},
+    {"slug": "mientrastantoentech", "text": "#MientrasTantoEnTech", "sub": "CON EL PROFE ORUGA Y JUKA", "voz": "Hashtag Mientras Tanto en Tech, con el Profe Oruga y Juka.", "uso": "Noticias de tecnología"},
+    {"slug": "alertatech", "text": "#AlertaTech", "sub": "CON EL PROFE ORUGA Y JUKA", "voz": "Hashtag Alerta Tech, con el Profe Oruga y Juka.", "uso": "Lanzamientos y noticias urgentes"},
+    {"slug": "seshideas", "text": "#SeshIdeas", "sub": "CON EL PROFE ORUGA Y JUKA", "voz": "Hashtag Sesh Ideas, con el Profe Oruga y Juka.", "uso": "Promos e ideas de producto"},
+    {"slug": "pontetrucha", "text": "#PonteTrucha", "sub": "CON SESH", "voz": "Hashtag Ponte Trucha, con Sesh.", "uso": "Seguridad, hackeos y caídas; formato largo"}
+  ],
+  "con_sesh": {"inline": "con Sesh", "caps": "CON SESH", "voz": "con Sesh", "uso": "Sello reutilizable para series de Sesh; acompaña al hashtag como subtítulo o badge"}
+}

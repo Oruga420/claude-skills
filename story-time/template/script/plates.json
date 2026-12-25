@@ -1,0 +1,9 @@
+{
+  "model": "seedance_2_5",
+  "common": {"aspect_ratio": "9:16", "resolution": "1080p", "generate_audio": false},
+  "negative_suffix": "No text, no letters, no numbers, no signs, no logos, no watermarks, no people, no faces, no hands.",
+  "plates": [
+    {"id": "p1", "scenes": ["s2"], "seconds": 4, "references": [],
+     "prompt": "Vertical 9:16 ... direct a MOMENT, not a photo: what moves, how the camera moves, the light, the lens, the grain. End with the negative_suffix."}
+  ]
+}

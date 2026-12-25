@@ -1,0 +1,17 @@
+{
+  "plate": "STORYTIME · EP 01",
+  "s1": {"hashtag": "#StoryTime", "name": "Profe Oruga"},
+  "s2": {"chip": "JUKA", "sub": "bot de OpenAI", "goal": "buscar clientes"},
+  "s3": {"code": [
+    "juka.buscar({",
+    "  cliente:      \"█████████\",",
+    "  mencionó_en:  \"redes sociales\",",
+    "  criterios:    [\"██████\", \"████████\", \"█████\"]",
+    "})"
+  ]},
+  "s4": {"stamps": ["LEADS!", "LEAD!"]},
+  "s5": {"count": "4", "label": "llamadas alineadas", "chips": ["LLAMADA 1", "LLAMADA 2", "LLAMADA 3", "LLAMADA 4"], "bar": "casi cierra"},
+  "s6": {"pre": "si todo sale bien", "value": "300%", "post": "mínimo", "line": "se pagó solo"},
+  "s7": {"stamp": "CLASIFICADO", "line": "no puede decir mucho más"},
+  "s8": {"hashtag": "#StoryTime", "name": "Profe Oruga"}
+}

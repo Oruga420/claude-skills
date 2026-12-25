@@ -1,0 +1,18 @@
+{
+  "music": {
+    "prompt": "Instrumental beat for a vertical storytime video, 95 BPM, playful and confident. Warm Rhodes chords, punchy boom-bap drums with a light latin percussion layer (bongos and shaker), plucky synth bass. Starts with a short tension build, opens up into a groove, adds energy around the middle, hits a clear drop for a reveal, then resolves warm for the ending. No vocals.",
+    "volume": 0.12
+  },
+  "sfx": [
+    {"id": "impact", "prompt": "deep cinematic boom impact with a short reverse whoosh leading into it", "seconds": 2.0},
+    {"id": "typing", "prompt": "fast dry mechanical keyboard typing, close microphone", "seconds": 3.0},
+    {"id": "ping", "prompt": "single bright crisp digital notification ping", "seconds": 0.8},
+    {"id": "whoosh", "prompt": "fast airy whoosh transition", "seconds": 1.0},
+    {"id": "buzz", "prompt": "smartphone vibrating on a wooden desk, two short buzzes", "seconds": 1.5},
+    {"id": "cash", "prompt": "old mechanical cash register cha-ching with coins", "seconds": 1.5},
+    {"id": "drawer", "prompt": "heavy metal filing cabinet drawer slamming shut with short room echo", "seconds": 1.5},
+    {"id": "stamp", "prompt": "rubber stamp hitting paper on a wooden desk, single thud", "seconds": 0.8},
+    {"id": "riser", "prompt": "short warm riser ending in a soft cymbal hit", "seconds": 2.0}
+  ],
+  "sfx_volume": 0.5
+}

@@ -32,3 +32,10 @@ own terms. Read them before using these skills in a commercial or team setting.
   nor delivery to paying clients. See `huashu-design/LICENSE`.
 - `watch/` — MIT (c) Bradley Bonanno. See `watch/LICENSE`.
 - `awesome-design-md/` — derived from VoltAgent/awesome-design-md (MIT).
+
+## Brand assets — NOT covered by the MIT license above
+
+- `story-time/assets/` — the characters Juka and Profe Oruga, the series logos,
+  the "con Sesh" marks and the intro clips are (c) Oruga420, all rights
+  reserved. The code in that folder (`juka/juka.py`) is MIT. The fonts keep
+  their own SIL Open Font License, included next to them.

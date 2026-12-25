@@ -1,0 +1,32 @@
+{
+  "voice": "",
+  "model": "eleven_multilingual_v2",
+  "source": "sources/brief-2026-10-19.md",
+  "remap": {},
+  "scenes": [
+    {"id": "s1", "kind": "hook", "plate": null,
+     "narration": "Hashtag StoryTime, con Profe Oruga.",
+     "cues": ["Hashtag", "StoryTime", "Oruga"]},
+    {"id": "s2", "kind": "context", "plate": "p1",
+     "narration": "Profe Oruga ha estado usando a Juka, su bot de OpenAI, para buscar clientes.",
+     "cues": ["Juka", "OpenAI", "clientes"]},
+    {"id": "s3", "kind": "parameters", "plate": "p1",
+     "narration": "Lo único que hizo fue definirle parámetros: qué busca en sus clientes, qué tienen que haber mencionado en redes sociales, y ciertos criterios que para él son importantes.",
+     "cues": ["parámetros", "clientes", "redes", "criterios"]},
+    {"id": "s4", "kind": "lead", "plate": "p2",
+     "narration": "Y Juka le encontró leads. ¡Leads! ¡LEAD!",
+     "cues": ["encontró", "Leads", "LEAD"]},
+    {"id": "s5", "kind": "calls", "plate": "p3",
+     "narration": "Hasta ahorita tiene cuatro llamadas alineadas. Y una ya casi cierra.",
+     "cues": ["cuatro", "cierra"]},
+    {"id": "s6", "kind": "payback", "plate": "p4",
+     "narration": "Si todo sale bien, Juka literalmente se pagó solo: trescientos por ciento, mínimo.",
+     "cues": ["pagó", "trescientos", "mínimo"]},
+    {"id": "s7", "kind": "secret", "plate": "p5",
+     "narration": "Y no puede decir mucho más que eso.",
+     "cues": ["decir", "eso"]},
+    {"id": "s8", "kind": "outro", "plate": null,
+     "narration": "Esto fue StoryTime, con Profe Oruga.",
+     "cues": ["StoryTime", "Oruga"]}
+  ]
+}
