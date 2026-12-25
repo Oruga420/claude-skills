@@ -68,7 +68,7 @@ def main() -> int:
     print(f"EPISODE_OK {dest}")
     if missing:
         print(f"note: series logo files missing in {project / 'assets' / 'logo'}: {missing}")
-    print("next: save the brief verbatim to sources/brief.md, then `cd video && npm ci` (typecheck only)")
+    print("next: save the brief verbatim to sources/brief.md, then `cd video && npm install` (typecheck only)")
     return 0
 
 
