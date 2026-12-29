@@ -1033,6 +1033,23 @@ skills:
       - "Pon a Juka a hablar con este audio" -> story-time
       - "Explícame esta conversación en video" -> ruche
 
+  - name: video-skill-2027
+    folder: video-skill-2027/
+    activation: /video-skill-2027
+    category: integrations
+    triggers: ["video skill 2027", "hazme un video", "quiero un video de", "un reel", "un short", "un explainer", "una promo", "un lyric video", "anima esto"]
+    use_when: >
+      Any new video when no specific skill was named. Asks six questions, runs a
+      deterministic selector that picks the lead skill, helper skills, modules and
+      connectors, then produces it: script, voice, code-first visuals, generated
+      clips only where code falls short, mix, render, and a review by three judges
+      who did not make it (average 7.5 or more, no serious problems).
+    avoid_when: The user named a specific skill, such as /ruche or story-time; use that one directly.
+    examples:
+      - "Hazme un video de mi app para Instagram" -> video-skill-2027
+      - "Quiero un explainer de 60 segundos" -> video-skill-2027
+      - "Hazme un #AlertaTech de este paper" -> story-time
+
   - name: sesh-3d-print
     folder: sesh-3d-print/
     activation: /sesh-3d-print

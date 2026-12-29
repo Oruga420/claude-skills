@@ -180,6 +180,7 @@ Persistent, compounding knowledge bases powered by LLMs. Inspired by [Karpathy's
 | [oruga-blender](./oruga-blender/) | Image-to-3D asset pipeline for Blender — Nano Banana 2 generates candidate images on Replicate, you pick one at a mandatory checkpoint, Hunyuan3D 3.1 turns it into a textured mesh, and the Blender MCP imports it. Versioned output per generation round |
 | [ruche](./ruche/) | Explains the current Claude Code conversation as a narrated video. Default look `papel`: a paper-and-ink motion-graphics language with kinetic type synced word by word to the voice, recurring motifs (the dot, the thread, the word) and density, pauses and cuts driven by the audio (or your own track). Remotion render, Krea 2 images on the local GPU (free) or gpt-image via Replicate when a plate needs readable text, ElevenLabs voice-over plus optional music and SFX, hard 1 USD budget cap |
 | [story-time](./story-time/) | Episodes of the #StoryTime family with Profe Oruga and Juka (#AprendiendoEnSesh, #MientrasTantoEnTech, #AlertaTech, #SeshIdeas, #PonteTrucha). Ships the real brand assets: transparent Juka and Oruga, series logos, the original bong intro clips, and `juka.py`, which lip-syncs Juka to any voice track. Identity checks before render and before delivery. Characters and logos are not MIT, see LICENSE |
+| [video-skill-2027](./video-skill-2027/) | Video director in one skill: asks 6 questions, a deterministic selector picks the right skills and engines, then it produces the video. Code first, generated clips only where code falls short, and three independent judges who must average 7.5 out of 10. Bundles 50 modules from OpenMontage (HyperFrames, Remotion, GSAP, Three.js, Manim, FFmpeg and creative guides). AGPL-3.0, see License |
 
 ### Claude Code Tooling
 
@@ -365,6 +366,7 @@ MIT grant. Check their terms before using them commercially or inside a team:
 | Directory | Origin | Terms |
 |---|---|---|
 | [`huashu-design/`](./huashu-design/) | alchaincyf/huashu-design | **Personal Use License** — personal use only. Does not permit company/team integration or delivery to paying clients. |
+| [`video-skill-2027/`](./video-skill-2027/) | OpenMontage and the projects it vendors | **AGPL-3.0** for the whole folder, full text in [`LICENSE-OpenMontage-AGPL.txt`](./video-skill-2027/LICENSE-OpenMontage-AGPL.txt). The manimgx module is MIT. Sources, commits and changes in [`origen.md`](./video-skill-2027/references/origen.md) |
 | [`watch/`](./watch/) | Bradley Bonanno | MIT |
 | [`awesome-design-md/`](./awesome-design-md/) | VoltAgent/awesome-design-md | MIT |
 | [`judge-charly-design/motor/sources/`](./judge-charly-design/motor/sources/), [`judge-charly-design/library/`](./judge-charly-design/library/) | 9 design skills (Anthropic, Paul Bakaus, nextlevelbuilder, Leon Lin, Emil Kowalski, ibelick, Dammyjay93, Nutlope, GitHub), VoltAgent/awesome-design-md, Anthropic theme-factory | Apache-2.0 or MIT; each source keeps its own LICENSE, provenance and commits in [`SOURCES.md`](./judge-charly-design/motor/sources/SOURCES.md) |

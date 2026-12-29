@@ -1,0 +1,639 @@
+=====VS2027 4414 references/mermaid-syntax.md=====
+# Mermaid Syntax Reference
+
+Quick reference for generating valid Mermaid diagram code.
+
+## Flowchart
+
+```mermaid
+graph TD
+    A[Start] --> B{Decision}
+    B -->|Yes| C[Action 1]
+    B -->|No| D[Action 2]
+    C --> E[End]
+    D --> E
+```
+
+### Direction
+- `TD` / `TB` - Top to bottom
+- `BT` - Bottom to top
+- `LR` - Left to right
+- `RL` - Right to left
+
+### Node Shapes
+- `A[Text]` - Rectangle
+- `A(Text)` - Rounded rectangle
+- `A([Text])` - Stadium/pill
+- `A[[Text]]` - Subroutine
+- `A[(Text)]` - Cylinder (database)
+- `A((Text))` - Circle
+- `A>Text]` - Asymmetric
+- `A{Text}` - Diamond (decision)
+- `A{{Text}}` - Hexagon
+- `A[/Text/]` - Parallelogram
+- `A[\Text\]` - Parallelogram alt
+- `A[/Text\]` - Trapezoid
+- `A[\Text/]` - Trapezoid alt
+
+### Edge Styles
+- `A --> B` - Arrow
+- `A --- B` - Line
+- `A -.-> B` - Dotted arrow
+- `A ==> B` - Thick arrow
+- `A -->|text| B` - Arrow with label (preferred)
+- `A ---|text| B` - Line with label (preferred)
+
+**Important**: Always use pipe syntax `-->|label|` for edge labels. The space-dash syntax `-- label -->` can cause incomplete renders.
+
+### Subgraphs
+```mermaid
+graph TD
+    subgraph Group1 [Label]
+        A --> B
+    end
+    subgraph Group2
+        C --> D
+    end
+    B --> C
+```
+
+## Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    participant A as Alice
+    participant B as Bob
+    A->>B: Hello
+    B-->>A: Hi there
+    A->>+B: Start process
+    B-->>-A: Done
+```
+
+### Arrow Types
+- `->>` - Solid arrow
+- `-->>` - Dashed arrow
+- `-x` - Solid with x
+- `--x` - Dashed with x
+- `-)` - Solid open arrow
+- `--)` - Dashed open arrow
+
+### Activations
+- `+` after arrow activates participant
+- `-` after arrow deactivates participant
+
+### Notes and Boxes
+```mermaid
+sequenceDiagram
+    Note over A,B: Shared note
+    Note right of A: Side note
+    rect rgb(200, 220, 255)
+        A->>B: In a box
+    end
+```
+
+### Loops and Conditionals
+```mermaid
+sequenceDiagram
+    loop Every minute
+        A->>B: Ping
+    end
+    alt Success
+        B-->>A: Pong
+    else Failure
+        B-->>A: Error
+    end
+    opt Optional
+        A->>B: Extra step
+    end
+```
+
+## State Diagram
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Processing : start
+    Processing --> Done : complete
+    Processing --> Error : fail
+    Error --> Idle : reset
+    Done --> [*]
+```
+
+### Composite States
+```mermaid
+stateDiagram-v2
+    state Active {
+        [*] --> Running
+        Running --> Paused : pause
+        Paused --> Running : resume
+    }
+    Idle --> Active : activate
+    Active --> Idle : deactivate
+```
+
+### Notes
+```mermaid
+stateDiagram-v2
+    State1 : Description here
+    note right of State1
+        Additional info
+    end note
+```
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class Animal {
+        +String name
+        +int age
+        +makeSound() void
+    }
+    class Dog {
+        +bark() void
+    }
+    Animal <|-- Dog : extends
+```
+
+### Relationships
+- `<|--` - Inheritance
+- `*--` - Composition
+- `o--` - Aggregation
+- `-->` - Association
+- `--` - Link (solid)
+- `..>` - Dependency
+- `..|>` - Realisation
+- `..` - Link (dashed)
+
+### Cardinality
+```mermaid
+classDiagram
+    Customer "1" --> "*" Order
+    Order "1" --> "1..*" LineItem
+```
+
+### Visibility
+- `+` Public
+- `-` Private
+- `#` Protected
+- `~` Package/Internal
+
+## Entity-Relationship Diagram
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ ORDER : places
+    ORDER ||--|{ LINE-ITEM : contains
+    PRODUCT }|..|{ LINE-ITEM : "ordered in"
+```
+
+### Relationship Types
+- `||` - Exactly one
+- `|{` - One or more
+- `o{` - Zero or more
+- `o|` - Zero or one
+
+### Identifying vs Non-identifying
+- `--` - Identifying (solid)
+- `..` - Non-identifying (dashed)
+
+### Attributes
+```mermaid
+erDiagram
+    CUSTOMER {
+        string id PK
+        string name
+        string email UK
+    }
+    ORDER {
+        int id PK
+        string customer_id FK
+        date created_at
+    }
+```
+
+## Styling
+
+### CSS Classes
+```mermaid
+graph TD
+    A:::highlight --> B
+    classDef highlight fill:#f96,stroke:#333
+```
+
+### Inline Styles
+```mermaid
+graph TD
+    A --> B
+    style A fill:#bbf,stroke:#333
+```
+
+## Tips
+
+1. **Escape special characters**: Use quotes for labels with special chars: `A["Label with (parens)"]`
+2. **Multi-line labels**: Use `<br/>` for line breaks
+3. **Comments**: Use `%%` for comments that won't render
+4. **IDs vs Labels**: Node IDs should be simple, labels can be complex: `node1["Complex Label Here"]`
+
+=====VS2027 4339 scripts/create-html.ts=====
+#!/usr/bin/env -S npx tsx
+/**
+ * Create an HTML wrapper for an SVG to enable high-quality PNG capture
+ *
+ * Usage:
+ *   bun run create-html.ts --svg diagram.svg --output diagram.html
+ *   bun run create-html.ts --svg diagram.svg --output diagram.html --padding 40
+ *
+ * Runtimes:
+ *   bun run create-html.ts ...
+ *   npx tsx create-html.ts ...
+ *   deno run --allow-read --allow-write create-html.ts ...
+ */
+
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { resolve, basename } from "node:path";
+
+interface Args {
+  svg: string;
+  output: string;
+  padding: number;
+  background?: string;
+}
+
+function parseArgs(): Args {
+  const args = process.argv.slice(2);
+  const result: Partial<Args> = { padding: 40 };
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    const next = args[i + 1];
+
+    switch (arg) {
+      case "--svg":
+      case "-s":
+        result.svg = next;
+        i++;
+        break;
+      case "--output":
+      case "-o":
+        result.output = next;
+        i++;
+        break;
+      case "--padding":
+      case "-p":
+        result.padding = parseInt(next, 10) || 40;
+        i++;
+        break;
+      case "--background":
+      case "-b":
+        result.background = next;
+        i++;
+        break;
+      case "--help":
+      case "-h":
+        printHelp();
+        process.exit(0);
+    }
+  }
+
+  if (!result.svg) {
+    console.error("Error: --svg is required");
+    printHelp();
+    process.exit(1);
+  }
+
+  if (!result.output) {
+    console.error("Error: --output is required");
+    printHelp();
+    process.exit(1);
+  }
+
+  return result as Args;
+}
+
+function printHelp(): void {
+  console.log(`
+SVG to HTML Wrapper
+
+Creates a minimal HTML file for screenshot capture of SVG diagrams.
+
+Usage:
+  create-html.ts --svg <file.svg> --output <file.html> [options]
+
+Options:
+  -s, --svg <file>         Input SVG file
+  -o, --output <file>      Output HTML file
+  -p, --padding <pixels>   Padding around SVG (default: 40)
+  -b, --background <color> Background colour (auto-detected from SVG)
+  -h, --help               Show this help
+
+Examples:
+  create-html.ts --svg diagram.svg --output diagram.html
+  create-html.ts --svg diagram.svg --output diagram.html --padding 60
+  create-html.ts --svg diagram.svg --output diagram.html --background "#1a1b26"
+`);
+}
+
+function extractBackgroundFromSvg(svgContent: string): string | null {
+  // Try to extract background from SVG style or rect
+  const bgMatch = svgContent.match(/background(?:-color)?:\s*([^;"\s]+)/i);
+  if (bgMatch) return bgMatch[1];
+
+  // Check for a background rect
+  const rectMatch = svgContent.match(
+    /<rect[^>]*fill="([^"]+)"[^>]*(?:width="100%"|height="100%")/i
+  );
+  if (rectMatch) return rectMatch[1];
+
+  // Check style attribute on svg element
+  const svgStyleMatch = svgContent.match(
+    /<svg[^>]*style="[^"]*background(?:-color)?:\s*([^;"\s]+)/i
+  );
+  if (svgStyleMatch) return svgStyleMatch[1];
+
+  return null;
+}
+
+function main(): void {
+  const args = parseArgs();
+
+  const svgPath = resolve(args.svg);
+  if (!existsSync(svgPath)) {
+    console.error(`SVG file not found: ${svgPath}`);
+    process.exit(1);
+  }
+
+  const svgContent = readFileSync(svgPath, "utf-8");
+
+  // Determine background colour
+  const background =
+    args.background ?? extractBackgroundFromSvg(svgContent) ?? "#ffffff";
+
+  // Create HTML wrapper optimised for high-resolution screenshot
+  // SVG renders at natural size with generous padding, no constraints
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${basename(args.svg, ".svg")}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      background: ${background};
+    }
+    .container {
+      padding: ${args.padding}px;
+      display: inline-block;
+      background: ${background};
+    }
+    .container svg {
+      display: block;
+      min-width: 1200px;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    ${svgContent}
+  </div>
+</body>
+</html>`;
+
+  const outputPath = resolve(args.output);
+  writeFileSync(outputPath, html, "utf-8");
+
+  console.log(`HTML wrapper written to: ${outputPath}`);
+  console.log(`Background colour: ${background}`);
+}
+
+main();
+
+=====VS2027 5751 scripts/render.ts=====
+#!/usr/bin/env -S npx tsx
+/**
+ * Render a Mermaid diagram to SVG using Beautiful Mermaid
+ *
+ * Usage:
+ *   bun run render.ts --input diagram.mmd --output diagram --theme tokyo-night
+ *   bun run render.ts --code "graph TD; A-->B" --output diagram
+ *
+ * Runtimes:
+ *   bun run render.ts ...
+ *   npx tsx render.ts ...
+ *   deno run --allow-read --allow-write --allow-net render.ts ...
+ *
+ * Output:
+ *   Produces <output>.svg
+ */
+
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+
+const THEMES = [
+  "default",
+  "dracula",
+  "solarized",
+  "zinc-dark",
+  "tokyo-night",
+  "tokyo-night-storm",
+  "tokyo-night-light",
+  "catppuccin-latte",
+  "nord",
+  "nord-light",
+  "github-dark",
+  "github-light",
+  "one-dark",
+] as const;
+
+type Theme = (typeof THEMES)[number];
+
+interface Args {
+  input?: string;
+  code?: string;
+  output: string;
+  theme: Theme;
+}
+
+function parseArgs(): Args {
+  const args = process.argv.slice(2);
+  const result: Partial<Args> = { theme: "default" };
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    const next = args[i + 1];
+
+    switch (arg) {
+      case "--input":
+      case "-i":
+        result.input = next;
+        i++;
+        break;
+      case "--code":
+      case "-c":
+        result.code = next;
+        i++;
+        break;
+      case "--output":
+      case "-o":
+        result.output = next;
+        i++;
+        break;
+      case "--theme":
+      case "-t":
+        if (next && THEMES.includes(next as Theme)) {
+          result.theme = next as Theme;
+        } else {
+          console.error(`Invalid theme: ${next}`);
+          console.error(`Available themes: ${THEMES.join(", ")}`);
+          process.exit(1);
+        }
+        i++;
+        break;
+      case "--help":
+      case "-h":
+        printHelp();
+        process.exit(0);
+    }
+  }
+
+  if (!result.input && !result.code) {
+    console.error("Error: Either --input or --code is required");
+    printHelp();
+    process.exit(1);
+  }
+
+  if (!result.output) {
+    console.error("Error: --output is required");
+    printHelp();
+    process.exit(1);
+  }
+
+  return result as Args;
+}
+
+function printHelp(): void {
+  console.log(`
+Beautiful Mermaid Renderer
+
+Renders Mermaid diagrams to SVG.
+
+Usage:
+  render.ts --input <file.mmd> --output <basename> [--theme <theme>]
+  render.ts --code "<mermaid code>" --output <basename> [--theme <theme>]
+
+Options:
+  -i, --input <file>    Input Mermaid file (.mmd)
+  -c, --code <string>   Mermaid code as string
+  -o, --output <name>   Output base name (without extension)
+  -t, --theme <theme>   Theme name (default: default)
+  -h, --help            Show this help
+
+Available themes:
+  ${THEMES.join(", ")}
+
+Output:
+  Produces <output>.svg
+
+Examples:
+  render.ts -i diagram.mmd -o diagram -t tokyo-night
+  render.ts -c "graph TD; A-->B" -o simple
+`);
+}
+
+function detectRuntime(): "bun" | "deno" | "node" {
+  if (typeof (globalThis as any).Bun !== "undefined") return "bun";
+  if (typeof (globalThis as any).Deno !== "undefined") return "deno";
+  return "node";
+}
+
+async function ensurePackage(name: string): Promise<any> {
+  const runtime = detectRuntime();
+
+  try {
+    if (runtime === "deno") {
+      return await import(`npm:${name}`);
+    }
+    return await import(name);
+  } catch {
+    console.error(`${name} not found. Installing...`);
+
+    const { execSync } = await import("node:child_process");
+
+    try {
+      if (runtime === "bun") {
+        execSync(`bun add ${name}`, { stdio: "inherit" });
+      } else if (runtime === "deno") {
+        return await import(`npm:${name}`);
+      } else {
+        execSync(`npm install ${name}`, { stdio: "inherit" });
+      }
+      return await import(name);
+    } catch (installError) {
+      console.error(`Failed to install ${name}:`, installError);
+      process.exit(1);
+    }
+  }
+}
+
+function getThemeConfig(themeName: Theme): { bg: string; fg: string } {
+  const themeConfigs: Record<Theme, { bg: string; fg: string }> = {
+    default: { bg: "#f5f5f5", fg: "#333333" },
+    dracula: { bg: "#282a36", fg: "#f8f8f2" },
+    solarized: { bg: "#fdf6e3", fg: "#657b83" },
+    "zinc-dark": { bg: "#18181b", fg: "#fafafa" },
+    "tokyo-night": { bg: "#1a1b26", fg: "#a9b1d6" },
+    "tokyo-night-storm": { bg: "#24283b", fg: "#a9b1d6" },
+    "tokyo-night-light": { bg: "#d5d6db", fg: "#343b58" },
+    "catppuccin-latte": { bg: "#eff1f5", fg: "#4c4f69" },
+    nord: { bg: "#2e3440", fg: "#eceff4" },
+    "nord-light": { bg: "#eceff4", fg: "#2e3440" },
+    "github-dark": { bg: "#0d1117", fg: "#c9d1d9" },
+    "github-light": { bg: "#ffffff", fg: "#24292f" },
+    "one-dark": { bg: "#282c34", fg: "#abb2bf" },
+  };
+
+  return themeConfigs[themeName];
+}
+
+async function main(): Promise<void> {
+  const args = parseArgs();
+
+  let mermaidCode: string;
+  if (args.input) {
+    const inputPath = resolve(args.input);
+    if (!existsSync(inputPath)) {
+      console.error(`Input file not found: ${inputPath}`);
+      process.exit(1);
+    }
+    mermaidCode = readFileSync(inputPath, "utf-8");
+  } else {
+    mermaidCode = args.code!;
+  }
+
+  console.log(`Rendering diagram with theme: ${args.theme}`);
+
+  const beautifulMermaid = await ensurePackage("beautiful-mermaid");
+  const renderMermaid = beautifulMermaid.renderMermaid;
+  const THEMES = beautifulMermaid.THEMES;
+
+  const themeConfig = THEMES?.[args.theme] ?? getThemeConfig(args.theme);
+  console.log(`Using theme: bg=${themeConfig.bg}, fg=${themeConfig.fg}`);
+
+  const svg = await renderMermaid(mermaidCode, themeConfig);
+
+  const svgPath = resolve(`${args.output}.svg`);
+  writeFileSync(svgPath, svg, "utf-8");
+  console.log(`SVG written to: ${svgPath}`);
+}
+
+main().catch((err) => {
+  console.error("Error:", err.message);
+  process.exit(1);
+});
+
