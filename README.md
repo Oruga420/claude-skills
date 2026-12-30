@@ -233,6 +233,7 @@ Each one lists what to bring (API keys, voice id, webcam, CLIs) in its Requireme
 | [diagramas-de-sistemas](./diagramas-de-sistemas/) | Crear diagramas e informes de arquitectura de sistemas con la profundidad del ejemplo de referencia incluido: componentes, productos, servidores, flujos de requests y datos, runtime/LLM, cadencias, wo |
 | [judge-charly](./judge-charly/) | Pelotón de fusilamiento adversarial para teorías, diagnósticos y drafts |
 | [judge-charly-design](./judge-charly-design/) | Jurado de diseño adversarial: 3 investigadores entregan prototipos renderizados y 7 jueces, uno por lente, los califican contra el diseño actual; el marcador lo saca código. Necesita Playwright y Opus |
+| [judge-charly-image](./judge-charly-image/) | Jurado visual que contrasta anatomía, perspectiva, física y reacción, referencias, texto exacto y pedido. Revisa el archivo final a ciegas y en detalle antes de emitir GO, REVISE o PENDING. |
 | [point-by-point](./point-by-point/) | The 5-line rule |
 | [projectstatus](./projectstatus/) | Living per-project status snapshot, updated at every breakpoint |
 | [search-skills](./search-skills/) | Busca skills relevantes en tu clon local del repo publico de skills (github.com/Oruga420/claude-skills, ruta en `SKILLS_REPO`, por defecto `~/claude-skills`) usando palabras clave o una descripcion de |

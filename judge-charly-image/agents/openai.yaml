@@ -1,0 +1,4 @@
+interface:
+  display_name: "Judge Charly Image"
+  short_description: "Juzgá anatomía, física, referencias, texto y pedido"
+  default_prompt: "Usá $judge-charly-image para revisar esta imagen contra mi pedido y mis referencias, e indicá si las acciones son físicamente coherentes."

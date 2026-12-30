@@ -82,3 +82,16 @@ skills:
       - "Se configura quality enforcement"
       - "Se quiere auto-formateo en edicion"
     requiere_confirmacion: true
+
+  judge-charly-image:
+    nombre: "Judge Charly Image"
+    categoria: "Calidad visual"
+    capabilities:
+      - Revisar anatomía, lateralidad, perspectiva, oclusiones, poses y contactos
+      - Contrastar acciones con gravedad, apoyos, reacción corporal y materiales
+      - Cotejar referencias, texto literal y condiciones del pedido contra la imagen final
+      - Verificar el registro local de evidencias y vetar fallos sin promediar notas
+    activar_cuando:
+      - "Se invoca /judge-charly-image o se pide un juez de imágenes"
+      - "Se quiere revisar una imagen o comparar variantes antes de entregar"
+    requiere_confirmacion: true
