@@ -80,15 +80,78 @@ def digest_file(base, path, *, reference=False):
     return digest.hexdigest()
 
 
-def prepare(path):
+def blind_form(image_digest):
+    """The blind reader receives the image only. No prompt, references or labels."""
+    return dict(image_sha256=image_digest, reviewer="", isolated=False, first_read="",
+                visual_score=None, blind_issues=None, transcript=None, text_effect="",
+                facts=[dict(question="", answer="", region="", evidence="")])
+
+
+def read_blind(path, digest):
+    if path is None:
+        return None, None
+    b = read_json(path)
+    form = blind_form(digest)
+    keys(b, form, "lectura ciega")
+    require(digest and b["image_sha256"] == digest, "La lectura ciega corresponde a otra imagen o falta el archivo")
+    require(type(b["isolated"]) is bool, "Aislamiento inválido")
+    require(words(b["first_read"]) and words(b["reviewer"]), "Falta lectura o revisor visual")
+    require(score(b["visual_score"]), "Falta nota visual válida")
+    require(strings(b["blind_issues"]), "Faltan objeciones de la lectura inicial")
+    require(strings(b["transcript"]), "Falta transcripción ciega")
+    require(isinstance(b["text_effect"], str) and (not b["transcript"] or words(b["text_effect"])),
+            "Describir el efecto gráfico del texto incrustado")
+    require(isinstance(b["facts"], list) and b["facts"], "Faltan preguntas visuales")
+    questions = set()
+    for n, f in enumerate(b["facts"], 1):
+        keys(f, form["facts"][0], f"observación {n}")
+        require(all(words(v) for v in f.values()) and f["answer"] in ("YES", "NO", "UNKNOWN"),
+                f"Observación incompleta o respuesta inválida en {n}")
+        question = " ".join(f["question"].casefold().split())
+        require(question not in questions, f"Pregunta duplicada en {n}")
+        questions.add(question)
+    payload = json.dumps(b, sort_keys=True, ensure_ascii=False, allow_nan=False)
+    return b, hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def contrast(statements, blind):
+    """Compare manually mapped propositions. Never infer a label from prose."""
+    require(isinstance(statements, list), "statements debe ser una lista")
+    rows = []
+    for n, s in enumerate(statements, 1):
+        require(isinstance(s, dict) and words(s.get("text")), f"Falta el enunciado {n}")
+        role = s.get("role")
+        require(role in ("opinion", "claim", "requirement"), f"Rol inválido en {n}")
+        if role == "opinion":
+            keys(s, ("role", "text"), f"opinión {n}")
+            rows.append(dict(statement=n, role=role, result="UNSCORED"))
+            continue
+        keys(s, ("role", "text", "fact", "expects"), f"enunciado {n}")
+        idx = s["fact"]
+        require(type(idx) is int and idx >= 1 and s["expects"] in ("YES", "NO"),
+                f"Índice o polaridad inválidos en {n}")
+        answer = "UNKNOWN"
+        if blind is not None:
+            require(idx <= len(blind["facts"]), f"No existe la observación {idx}")
+            answer = blind["facts"][idx - 1]["answer"]
+        match = "UNKNOWN" if answer == "UNKNOWN" else ("MATCH" if answer == s["expects"] else "MISMATCH")
+        rows.append(dict(statement=n, role=role, fact=idx, result=match))
+    return rows
+
+
+def prepare(path, blind_path=None):
     """Bind the prompt, claims, ordered references and output to a single review."""
     spec = read_json(path)
-    keys(spec, ("image", "prompt", "references", "text", "claims"), "caso")
+    if isinstance(spec, dict):
+        spec.setdefault("statements", [])
+    keys(spec, ("image", "prompt", "references", "text", "claims", "statements"), "caso")
     require(words(spec["prompt"]), "Falta el pedido vigente")
     keys(spec["claims"], AXES, "ejes")
     require(spec["text"] is None or strings(spec["text"]), "Texto esperado inválido")
     require(isinstance(spec["references"], list), "Referencias inválidas")
     assets = {"image": digest_file(Path(path).parent, spec["image"])}
+    blind, blind_id = read_blind(blind_path, assets["image"])
+    comparisons = contrast(spec["statements"], blind)
     parts = []
     for n, ref in enumerate(spec["references"], 1):
         keys(ref, ("file", "role", "parts"), f"R{n} (file, role, parts)")
@@ -99,11 +162,15 @@ def prepare(path):
         require(len(distinct) == len(names), f"Piezas duplicadas en R{n}")
         parts.extend(f"R{n} · {name.strip()}" for name in names)
         assets[f"R{n}"] = digest_file(Path(path).parent, ref["file"], reference=True)
-    payload = json.dumps([spec, assets], sort_keys=True, ensure_ascii=False, allow_nan=False)
+    payload = json.dumps([spec, assets, blind_id], sort_keys=True, ensure_ascii=False, allow_nan=False)
     fingerprint = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     missing = [name for name, value in assets.items() if not value]
-    report = dict(case_id=fingerprint, first_read="", blind_issues=None, export_check="", absence_check="", transcript=None,
+    report = dict(case_id=fingerprint, blind_id=blind_id, first_read="", blind_issues=None,
+                  export_check="", absence_check="", transcript=None,
                   reviewer="", independent=False, author_score=None, judge_score=None, axes={})
+    if blind is not None:
+        for key in ("first_read", "blind_issues", "transcript"):
+            report[key] = blind[key]
     for axis in AXES:
         tests = spec["claims"][axis]
         require(strings(tests) and len(set(tests)) == len(tests), f"Pruebas inválidas en {axis}")
@@ -132,18 +199,39 @@ def prepare(path):
             for name in parts:
                 entries.append(dict(claim=name, verdict="", region="", expected="", seen="", action=""))
         report["axes"][axis] = dict(score=None, na_reason="", tests=entries)
-    return spec, report, missing
+    return spec, report, missing, blind, comparisons
 
 
 def normalize(lines):
     return [unicodedata.normalize("NFC", x) for x in lines]
 
 
-def decide(spec, blank, missing, r):
+def decide(spec, blank, missing, blind, comparisons, r):
     keys(r, blank, "dictamen")
     require(r["case_id"] == blank["case_id"], "Cambió el caso o el archivo. Repetir revisión.")
+    require(r["blind_id"] == blank["blind_id"], "Cambió la lectura inicial")
     keys(r["axes"], AXES, "evaluación")
     issues, pending = [], [f"Falta {name}" for name in missing]
+    if blind is None:
+        pending.append("Falta lectura visual separada (--blind)")
+    else:
+        if not blind["isolated"]:
+            pending.append("La lectura inicial recibió contexto externo")
+        if blind["visual_score"] < 9:
+            issues.append("Calidad visual inicial por debajo de 9")
+        if r["first_read"] != blind["first_read"]:
+            pending.append("Cambió la primera lectura")
+        if strings(r["transcript"]) and normalize(r["transcript"]) != normalize(blind["transcript"]):
+            pending.append("La transcripción cambió después de leer el pedido")
+        for objection in blind["blind_issues"]:
+            if not strings(r["blind_issues"]) or objection not in r["blind_issues"]:
+                issues.append(f"Se omitió una objeción inicial: {objection}")
+    for row in comparisons:
+        if row["role"] == "requirement":
+            if row["result"] == "MISMATCH":
+                issues.append(f"Requisito {row['statement']} contradicho por observación {row['fact']}")
+            elif row["result"] == "UNKNOWN":
+                pending.append(f"Requisito {row['statement']} sin comprobar")
     for field in ("first_read", "export_check", "absence_check"):
         if not words(r[field]):
             pending.append(f"Falta {field}")
@@ -151,7 +239,10 @@ def decide(spec, blank, missing, r):
         pending.append("Falta registrar objeciones de la lectura ciega")
     else:
         require(strings(r["blind_issues"]), "Objeciones inválidas")
-        issues.extend(f"Lectura ciega: {finding}" for finding in r["blind_issues"])
+        initial = set(blind["blind_issues"]) if blind else set()
+        for finding in r["blind_issues"]:
+            origin = "Lectura ciega inicial" if finding in initial else "Objeción adicional"
+            issues.append(f"{origin}: {finding}")
     require(type(r["independent"]) is bool, "Independencia inválida")
     if not r["independent"] or not words(r["reviewer"]):
         pending.append("Falta revisión independiente")
@@ -207,26 +298,39 @@ def decide(spec, blank, missing, r):
         state = "PENDING"
     else:
         state = "REVISE" if issues else ("PENDING" if pending else "GO")
-    return {"verdict": state, "issues": issues, "pending": pending, "case_id": blank["case_id"]}
+    return {"verdict": state, "issues": issues, "pending": pending, "case_id": blank["case_id"],
+            "blind_id": blank["blind_id"], "visual_score": blind["visual_score"] if blind else None,
+            "contrast": comparisons}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="mode", required=True)
+    b = subs.add_parser("blind", help="Plantilla sin el encargo, solo para el archivo visual")
+    b.add_argument("image", type=Path)
     for name in ("init", "check"):
         p = subs.add_parser(name)
         p.add_argument("case", type=Path)
+        p.add_argument("--blind", type=Path, help="Registro de observaciones previo al encargo")
         if name == "check":
             p.add_argument("report", type=Path)
     a = parser.parse_args()
     try:
-        spec, blank, missing = prepare(a.case)
+        if a.mode == "blind":
+            digest = digest_file(a.image.parent, a.image.name)
+            require(digest, "No se pudo abrir la imagen")
+            print(json.dumps(blind_form(digest), ensure_ascii=False, indent=2))
+            return 0
+        pack = prepare(a.case, a.blind)
         if a.mode == "init":
+            _, blank, missing, blind, _ = pack
+            if not blind:
+                print("Sin --blind no se puede aprobar.", file=sys.stderr)
             if missing:
                 print("Faltan insumos", ", ".join(missing), file=sys.stderr)
             result = blank
         else:
-            result = decide(spec, blank, missing, read_json(a.report))
+            result = decide(*pack, read_json(a.report))
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return {"GO": 0, "REVISE": 1, "PENDING": 2}.get(result.get("verdict"), 0)
     except (ValueError, OSError, OverflowError, RecursionError) as exc:

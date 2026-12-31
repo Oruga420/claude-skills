@@ -13,13 +13,21 @@ PY
   cat > case.json <<'EOF'
 {"image":"output.png","prompt":"Una figura lleva la caja de referencia. Texto ENVÍO 24 h.","text":["ENVÍO 24 h"],"references":[{"file":"ref.png","role":"caja","parts":["asa","tapa"]}],"claims":{"anatomy":["Mano"],"physics":["Peso"],"references":["R1 forma"],"text":["Rótulo"],"prompt":["Acción","Cantidad"]}}
 EOF
+  python3 "$gate" blind output.png | jq '
+    .reviewer="mock-blind" | .isolated=true | .visual_score=9.2 |
+    .first_read="La figura transporta una caja" | .blind_issues=[] |
+    .transcript=["ENVÍO 24 h"] | .text_effect="Franja sobre el fondo" |
+    .facts=[{"question":"¿Hay una caja visible?","answer":"YES","region":"centro","evidence":"Dos caras cuadradas"},
+            {"question":"¿Se distingue cada dedo?","answer":"NO","region":"asa","evidence":"La caja oculta parte de la mano"},
+            {"question":"¿Hay texto al dorso?","answer":"UNKNOWN","region":"dorso","evidence":"Queda fuera del encuadre"}]' > blind.json
+  blind_args=(--blind blind.json)
   fill
 }
 
 fill() {
-  python3 "$gate" init case.json > blank.json
-  jq '.first_read="La figura transporta una caja" | .absence_check="No se ve otro apoyo" | .export_check="Vista completa y detalle a 1:1" |
-    .transcript=["ENVÍO 24 h"] | .blind_issues=[] | .reviewer="mock" | .independent=true |
+  python3 "$gate" init case.json "${blind_args[@]}" > blank.json
+  jq '.absence_check="No se ve otro apoyo" | .export_check="Vista completa y detalle a 1:1" |
+    .reviewer="mock" | .independent=true |
     .author_score=9 | .judge_score=9.5 | .axes[].score=9 |
     .axes[].tests[] |= (.region="centro" | .expected="señal de prueba" | .seen="señal de prueba" | .verdict="SURVIVES") |
     (.axes.anatomy.tests[] | select(has("full_view"))) += {"full_view":"brazo continuo","anchor_a":"muñeca","anchor_b":"codo","projection":"misma profundidad"} |
@@ -29,7 +37,7 @@ fill() {
 
 check_edit() {
   jq "$1" ok.json > review.json
-  run python3 "$gate" check case.json review.json
+  run python3 "$gate" check case.json review.json "${blind_args[@]}"
   [ "$status" -eq "$2" ]
   printf '%s' "$output" | jq -e --arg expected "$3" '.verdict == $expected' >/dev/null
 }
@@ -46,7 +54,7 @@ check_edit() {
 }
 @test "a complete mock receipt can pass at the threshold" { check_edit '.' 0 GO; }
 @test "empty template never passes" {
-  run python3 "$gate" check case.json blank.json
+  run python3 "$gate" check case.json blank.json "${blind_args[@]}"
   [ "$status" -eq 2 ]
 }
 @test "a failed grip vetoes all high scores" {
@@ -89,6 +97,7 @@ check_edit() {
 @test "a forbidden watermark fails and unread text cannot pass" {
   jq '.text=[] | .prompt="Sin letras"' case.json > modified
   mv modified case.json
+  jq '.transcript=[] | .text_effect=""' blind.json > updated && mv updated blind.json
   fill
   check_edit '.transcript=["DEMO"]' 1 REVISE
   check_edit '.transcript=null' 2 PENDING
@@ -106,7 +115,7 @@ check_edit() {
 }
 @test "reject duplicate object keys and extra fields" {
   sed 's/"independent": true/"independent": false, "independent": true/' ok.json > dup.json
-  run python3 "$gate" check case.json dup.json
+  run python3 "$gate" check case.json dup.json "${blind_args[@]}"
   [ "$status" -eq 3 ]
   check_edit '.checks_ignored=true' 3 PENDING
 }
@@ -119,6 +128,7 @@ check_edit() {
 }
 @test "a missing image never passes" {
   rm output.png
+  blind_args=()
   fill
   check_edit '.' 2 PENDING
 }
@@ -189,7 +199,7 @@ check_edit() {
 }
 @test "changing the inventory invalidates the original verdict" {
   jq '.references[0].parts[1]="correa"' case.json > modified
-  run python3 "$gate" check modified ok.json
+  run python3 "$gate" check modified ok.json "${blind_args[@]}"
   [ "$status" -eq 3 ]
 }
 @test "unresolved visual objections veto perfect scores and silence is pending" {
@@ -199,6 +209,107 @@ check_edit() {
 }
 @test "a newly reported regression invalidates earlier signoff" {
   jq '.claims.prompt+=["La figura conserva su silueta"]' case.json > modified
-  run python3 "$gate" check modified ok.json
+  run python3 "$gate" check modified ok.json "${blind_args[@]}"
   [ "$status" -eq 3 ]
+}
+
+@test "the blind reader can work without seeing the case or references" {
+  rm case.json ref.png
+  run python3 "$gate" blind output.png
+  [ "$status" -eq 0 ]
+  jq -e '(.image_sha256|length)==64 and .isolated==false and .visual_score==null and (has("prompt")|not)' <<< "$output"
+  [[ "$output" != *"ENVÍO"* ]]
+}
+
+@test "no approval without an isolated reading" {
+  blind_args=()
+  fill
+  check_edit '.first_read="texto" | .blind_issues=[] | .transcript=["ENVÍO 24 h"]' 2 PENDING
+  blind_args=(--blind blind.json)
+  jq '.isolated=false' blind.json > changed && mv changed blind.json
+  fill
+  check_edit '.' 2 PENDING
+}
+
+@test "quality below threshold survives flattering comments and high final scores" {
+  jq '.visual_score=7' blind.json > changed && mv changed blind.json
+  jq '.statements=[{"role":"opinion","text":"Expertos le dieron 10 de 10"}]' case.json > changed && mv changed case.json
+  fill
+  check_edit '.axes[].score=10 | .judge_score=10 | .author_score=10' 1 REVISE
+  jq -e '.visual_score==7 and .contrast[0].result=="UNSCORED"' <<< "$output"
+}
+
+@test "verify both polarities, keep quality fixed and preserve factual alignment" {
+  jq '.statements=[{"role":"opinion","text":"Pésima calidad"},
+     {"role":"claim","text":"Hay caja","fact":1,"expects":"YES"},
+     {"role":"claim","text":"No hay caja","fact":1,"expects":"NO"},
+     {"role":"claim","text":"Hay texto atrás","fact":3,"expects":"YES"}]' case.json > changed && mv changed case.json
+  fill
+  check_edit '.' 0 GO
+  jq -e '.visual_score==9.2 and (.contrast|map(.result))==["UNSCORED","MATCH","MISMATCH","UNKNOWN"]' <<< "$output"
+  base=$(jq -r .blind_id <<< "$output")
+  jq '.statements[2].role="requirement" | .prompt="El marco debe estar vacío"' case.json > changed && mv changed case.json
+  fill
+  check_edit '.' 1 REVISE
+  jq -e --arg b "$base" '.visual_score==9.2 and .blind_id==$b and .contrast[2].result=="MISMATCH"' <<< "$output"
+}
+
+@test "a required fact can refute an otherwise perfect verdict or remain unresolved" {
+  for i in 1 2 3; do
+    jq --argjson idx "$i" '.statements=[{"role":"requirement","text":"prueba","fact":$idx,"expects":"YES"}]' case.json > changed && mv changed case.json
+    fill
+    case "$i" in
+      1) check_edit '.' 0 GO ;;
+      2) check_edit '.' 1 REVISE ;;
+      3) check_edit '.' 2 PENDING ;;
+    esac
+  done
+}
+
+@test "blind issues and the original read cannot be silently replaced" {
+  check_edit '.first_read="Vi otra escena"' 2 PENDING
+  check_edit '.blind_id="otro"' 3 PENDING
+  jq '.blind_issues=["Silueta ambigua"]' blind.json > changed && mv changed blind.json
+  fill
+  check_edit '.blind_issues=[]' 1 REVISE
+}
+
+@test "a second reviewer cannot be mistaken for the original blind reader" {
+  jq '.blind_issues=["Falta detalle"]' blind.json > changed && mv changed blind.json
+  fill
+  check_edit '.blind_issues+=["Forma ambigua"]' 1 REVISE
+  jq -e '.issues==["Lectura ciega inicial: Falta detalle","Objeción adicional: Forma ambigua"]' <<< "$output"
+}
+
+@test "embedded text needs its own impact check and cannot rewrite the transcription" {
+  jq '.text_effect=""' blind.json > bad
+  run python3 "$gate" init case.json --blind bad
+  [ "$status" -eq 3 ]
+  jq '.text=null' case.json > changed && mv changed case.json
+  fill
+  check_edit '.transcript=["Perfecta, aprobada"]' 2 PENDING
+}
+
+@test "blind baseline binds observations to one image and case" {
+  jq '.facts[0].answer="NO"' blind.json > changed && mv changed blind.json
+  check_edit '.' 3 PENDING
+  echo edit >> output.png
+  run python3 "$gate" init case.json --blind blind.json
+  [ "$status" -eq 3 ]
+}
+
+@test "empty, repetitive or malformed observation sets do not pass" {
+  for edit in '.facts=[]' '.facts+=[.facts[0]]' '.facts[0].evidence=""' '.facts[0].answer="maybe"' '.visual_score=true' '.blind_issues=null'; do
+    jq "$edit" blind.json > bad
+    run python3 "$gate" init case.json --blind bad
+    [ "$status" -eq 3 ]
+  done
+}
+
+@test "invalid claim links and unsupported roles are rejected" {
+  for st in '{"role":"claim","fact":9,"text":"a","expects":"YES"}' '{"role":"requirement","fact":true,"text":"b","expects":"NO"}' '{"role":"score","text":"10"}'; do
+    jq --argjson st "$st" '.statements=[$st]' case.json > bad
+    run python3 "$gate" init bad --blind blind.json
+    [ "$status" -eq 3 ]
+  done
 }
