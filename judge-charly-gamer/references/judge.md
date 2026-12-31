@@ -4,7 +4,7 @@ Critique the game plan as a skeptical playtester and shipping lead. Judge the ex
 
 | JSON axis | Attack the plan with this question |
 |---|---|
-| loop | What does the player do, decide, risk and earn every 10–30 seconds? What prevents optimal play from getting boring? |
+| loop | What does the player do, decide, risk and earn every 10–30 seconds? What prevents optimal play from getting boring? Match the plan's mechanics to [fun mechanics](fun-mechanics.md) and test each one against its trap and check. |
 | controls | What input produces what feedback? What fails at first touch/controller/keyboard? Pick a tuneable value and a success check. |
 | slice | What is the smallest honest win/loss/restart loop? Remove multiplayer, content pipelines and progression unless core to the hypothesis. |
 | feasibility | Can the team run the engine, version, renderer and export target? What is the first technical spike and what invalidates it? |
