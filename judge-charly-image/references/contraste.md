@@ -2,6 +2,10 @@
 
 ## Referencias con autoridad limitada
 
+Fijar el inventario mirando la fuente antes de cotejar el resultado. Para cada personaje separar perfil y proporciones, pelo y largo, señas, cuello y cierres, brazos y puños, coraza o prenda superior, cintura y accesorios, parte inferior, uniones, calzado y elementos excluidos. Adaptar la lista a lo que realmente controla esa fuente. Si se pidió solo la pose, acotar el inventario a la pose.
+
+Verificar en los dos sentidos. Desde la referencia al resultado buscar omisiones, sustituciones y desplazamientos. Desde el resultado a la referencia buscar agregados. Contrastar corte, número, material y puntos de unión. Una piedra azul central y dos discos dorados de hombro no se conservan trasladando el azul al hombro. Comprobar que un puño acompaña a la muñeca al flexionar el brazo y que cada tira conecta las mismas prendas. Conservar la paleta o un adorno reconocible no alcanza. Registrar qué tapa una pieza oculta y abstenerse de certificar detalles invisibles. Distinguir esta oclusión de una ausencia donde se ve piel descubierta.
+
 - Enumerar R1, R2… y anotar qué controla cada una. Una pose no impone identidad, una paleta no impone encuadre y una captura de ropa no pide copiar rostros, logotipos ni la interfaz. Resolver conflictos con los cambios explícitos del usuario. Evitar mezclar personajes o etapas descartadas.
 - Abrir referencias y resultado lado a lado. Comparar primero silueta y escala relativas, después rostro, pelo, edad aparente, forma, colores, proporciones, material, patrón, costuras, adornos y lado anatómico. En productos y lugares verificar geometría, cantidades, textos, distribución espacial y puntos de referencia. Cuando la fidelidad sea exacta, cotejar cada atributo exigido.
 - En una lámina comprobar vistas entre sí. Una marca lateral puede quedar oculta o parcialmente visible al girar. Desconfiar de la misma calcomanía completa en frente, perfil y espalda. No penalizar una anatomía deliberadamente fantástica ni la ausencia de cabeza en una vista técnica solicitada. No inferir centímetros exactos sin escala, plano y perspectiva compatibles.

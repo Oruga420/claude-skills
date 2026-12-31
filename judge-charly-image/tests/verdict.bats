@@ -11,7 +11,7 @@ Path("output.png").write_bytes(png)
 Path("ref.png").write_bytes(png)
 PY
   cat > case.json <<'EOF'
-{"image":"output.png","prompt":"Una figura lleva la caja de referencia. Texto ENVÍO 24 h.","text":["ENVÍO 24 h"],"references":[{"file":"ref.png","role":"caja"}],"claims":{"anatomy":["Mano"],"physics":["Peso"],"references":["R1 forma"],"text":["Rótulo"],"prompt":["Acción","Cantidad"]}}
+{"image":"output.png","prompt":"Una figura lleva la caja de referencia. Texto ENVÍO 24 h.","text":["ENVÍO 24 h"],"references":[{"file":"ref.png","role":"caja","parts":["asa","tapa"]}],"claims":{"anatomy":["Mano"],"physics":["Peso"],"references":["R1 forma"],"text":["Rótulo"],"prompt":["Acción","Cantidad"]}}
 EOF
   fill
 }
@@ -19,9 +19,11 @@ EOF
 fill() {
   python3 "$gate" init case.json > blank.json
   jq '.first_read="La figura transporta una caja" | .absence_check="No se ve otro apoyo" | .export_check="Vista completa y detalle a 1:1" |
-    .transcript=["ENVÍO 24 h"] | .reviewer="mock" | .independent=true |
+    .transcript=["ENVÍO 24 h"] | .blind_issues=[] | .reviewer="mock" | .independent=true |
     .author_score=9 | .judge_score=9.5 | .axes[].score=9 |
     .axes[].tests[] |= (.region="centro" | .expected="señal de prueba" | .seen="señal de prueba" | .verdict="SURVIVES") |
+    (.axes.anatomy.tests[] | select(has("full_view"))) += {"full_view":"brazo continuo","anchor_a":"muñeca","anchor_b":"codo","projection":"misma profundidad"} |
+    (.axes.references.tests[] | select(has("unrequested_changes"))) += {"unrequested_changes":"sin agregados"} |
     .axes.physics.tests[] += {"global_effect":"hombro tenso","rival":"roza el asa","discriminant":"correa en tensión"}' blank.json > ok.json
 }
 
@@ -121,7 +123,7 @@ check_edit() {
   check_edit '.' 2 PENDING
 }
 @test "every declared reference needs its own inspection" {
-  jq '.references+=[{"file":"output.png","role":"pose"}]' case.json > modified
+  jq '.references+=[{"file":"output.png","role":"pose","parts":["silueta"]}]' case.json > modified
   run python3 "$gate" init modified
   [ "$status" -eq 3 ]
   jq '.claims.references+=["R2 postura"]' modified > case.json
@@ -152,5 +154,51 @@ check_edit() {
   check_edit '.' 0 GO
   cp ref.png output.png
   run python3 "$gate" init case.json
+  [ "$status" -eq 3 ]
+}
+@test "a correct grasp cannot excuse a distorted silhouette" {
+  check_edit '.axes.anatomy.tests[-1] += {"verdict":"KILLED","seen":"El cuello alcanza el ancho de la mandíbula sin escorzo que lo explique","action":"reconstruir contorno"}' 1 REVISE
+}
+@test "geometry needs two different anchors, a wide read and a perspective check" {
+  check_edit '.axes.anatomy.tests[-1].full_view=""' 2 PENDING
+  check_edit '.axes.anatomy.tests[-1].anchor_a=" CODO "' 2 PENDING
+  check_edit '.axes.anatomy.tests[-1].projection=""' 2 PENDING
+  check_edit 'del(.axes.anatomy.tests[-1])' 3 PENDING
+}
+@test "every source must declare a nonempty inventory with unique parts" {
+  for edit in 'del(.references[0].parts)' '.references[0].parts=[]' '.references[0].parts=["asa"," ASA "]'; do
+    jq "$edit" case.json > bad.json
+    run python3 "$gate" init bad.json
+    [ "$status" -eq 3 ]
+  done
+}
+@test "matching colors cannot excuse missing sleeves or different boots" {
+  jq '.references[0]={"file":"ref.png","role":"uniforme","parts":["mangas","botas"]} | .claims.references=["R1 paleta"]' case.json > modified
+  mv modified case.json
+  fill
+  jq -e '.axes.references.tests | map(.claim) == ["R1 paleta","R1 · mangas","R1 · botas"]' ok.json >/dev/null
+  check_edit '.axes.references.tests[1] += {"seen":"brazos descubiertos","verdict":"KILLED","action":"restaurar mangas"}' 1 REVISE
+  check_edit '.axes.references.tests[2] += {"verdict":"WOUNDED","action":"revisar corte de las botas"}' 1 REVISE
+  check_edit 'del(.axes.references.tests[1])' 3 PENDING
+  check_edit '.axes.references.tests[0].unrequested_changes=""' 2 PENDING
+}
+@test "natural occlusion can be documented but cannot be used to skip a part" {
+  check_edit '.axes.references.tests[2].seen="El antebrazo tapa el centro. El borde de la tapa sigue el perfil de R1."' 0 GO
+  check_edit '.axes.references.tests[2].seen=" "' 2 PENDING
+  check_edit '.axes.references.tests[2] += {"verdict":"UNVERIFIABLE","action":"falta una vista de la tapa"}' 2 PENDING
+}
+@test "changing the inventory invalidates the original verdict" {
+  jq '.references[0].parts[1]="correa"' case.json > modified
+  run python3 "$gate" check modified ok.json
+  [ "$status" -eq 3 ]
+}
+@test "unresolved visual objections veto perfect scores and silence is pending" {
+  check_edit '.blind_issues=["El guante se lee como una pinza"] | .axes[].score=10 | .author_score=10 | .judge_score=10' 1 REVISE
+  check_edit '.blind_issues=null' 2 PENDING
+  check_edit '.blind_issues="ninguna"' 3 PENDING
+}
+@test "a newly reported regression invalidates earlier signoff" {
+  jq '.claims.prompt+=["La figura conserva su silueta"]' case.json > modified
+  run python3 "$gate" check modified ok.json
   [ "$status" -eq 3 ]
 }

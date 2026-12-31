@@ -10,7 +10,7 @@ Usar rutas de archivos autorizados relativas al JSON o absolutas. Usar solo dato
 {
   "image": "entrega.png",
   "prompt": "Afiche vertical. Una persona levanta la caja azul de R1 por el asa. Único texto, ENVÍO 24 h.",
-  "references": [{"file": "caja.png", "role": "R1 define caja y asa"}],
+  "references": [{"file": "caja.png", "role": "R1 define la caja", "parts": ["asa y anclajes", "tapa", "panel frontal"]}],
   "text": ["ENVÍO 24 h"],
   "claims": {
     "anatomy": ["La muñeca y el agarre tienen una orientación posible."],
@@ -24,7 +24,8 @@ Usar rutas de archivos autorizados relativas al JSON o absolutas. Usar solo dato
 
 - En `text` usar líneas exactas en orden, `[]` cuando se prohíba cualquier texto y `null` para texto libre. La lista se coteja con normalización Unicode NFC. Preservar acentos, puntuación, espacios y duplicados. Siempre verificar visualmente posición y legibilidad.
 - En `references` usar `[]` si ninguna corresponde. Si se necesita una fuente que falta, declarar su función y `"file": null`. Incluir como referencia la versión que se deba preservar. Empezar cada prueba de referencias con el identificador de su fuente en orden de entrada y un espacio, como «R1 color de la caja». Incluir al menos una prueba por cada fuente. En `claims` dejar listas vacías solo en ejes inaplicables. Texto y pedido siempre requieren pruebas.
-- Desglosar por personaje, contacto, restricción y referencia. Si el caso supera el ejemplo, agregar tantas filas como haga falta. Una referencia omitida del caso no la detecta el programa.
+- Antes de puntuar declarar en `parts` las piezas o rasgos distintos que fija cada fuente. Para un traje separar prenda por prenda, cierres, adornos y uniones. Para una fuente parcial declarar solo lo que controla. El programa añade una fila por pieza además de los controles generales de `claims.references`. En cada control general completar `unrequested_changes` con los agregados o sustituciones buscados y el resultado. Una fuente o pieza que se omite del caso no la detecta el programa. Hacer que el revisor contraste también el inventario con el original.
+- Desglosar por personaje, contacto, restricción y referencia. Incluir una prueba en `claims.prompt` por cada corrección pedida, incluidas las anteriores que sigan vigentes. Al migrar casos antiguos agregar `parts` por referencia y repetir la inspección desde una plantilla nueva.
 
 ```bash
 python3 scripts/verdict.py init /ruta/caso.json > /ruta/revision.json
@@ -36,6 +37,8 @@ python3 scripts/verdict.py check /ruta/caso.json /ruta/revision.json
 
 - Preservar `case_id` y las afirmaciones en el mismo orden. El identificador vincula los datos y los bytes de la imagen y sus referencias. Un cambio requiere una nueva revisión. No reciclar el informe cambiando la huella.
 - En `first_read` registrar la acción percibida y cualquier limitación de la lectura inicial. En `absence_check` registrar una consecuencia que debería ser visible y si está presente, o una aparición prohibida buscada y el resultado. En `export_check` identificar el formato visto, la escala inspeccionada y el resultado de comparar versiones y bordes.
+- En `blind_issues` registrar las objeciones materiales abiertas de la lectura ciega como lista de textos. Una sola impide GO. Usar `[]` únicamente tras una lectura sin objeciones abiertas y `null` si no se hizo. Preservar discrepancias y justificar en la prueba correspondiente cualquier objeción resuelta con nueva evidencia. Nunca borrar una crítica por consenso.
+- Si hay anatomía, la última fila automática comprueba las proporciones al margen del resto de los aciertos. En `full_view` explicar cómo se lee la silueta a tamaño de uso. En `anchor_a` y `anchor_b` registrar dos comparaciones distintas por zona crítica. En `projection` aclarar qué puede explicar la perspectiva y qué sigue siendo inconsistente. Registrar una contradicción en `verdict` aunque las demás filas pasen.
 - En `transcript` transcribir líneas visibles, `[]` para ausencia constatada, `null` para pendiente. Si es ilegible por un defecto visible registrar la región y KILLED en texto. Mantener los contenidos sensibles en local.
 - En `reviewer` usar un alias del revisor real. Marcar `independent` solo con una revisión visual ajena al autor. Registrar `author_score` y `judge_score` por separado. Si hay varios revisores, tomar el mínimo de las evaluaciones aplicables, sin ocultar discrepancias.
 - Dar `score` por eje aplicable y dejar `na_reason` vacío. Para N/A usar nota nula y justificar la ausencia. Con evidencia insuficiente usar nota nula y UNVERIFIABLE en la prueba afectada.

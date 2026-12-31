@@ -10,6 +10,7 @@ from pathlib import Path
 
 AXES = ("anatomy", "physics", "references", "text", "prompt")
 STATES = {"KILLED", "WOUNDED", "UNVERIFIABLE", "SURVIVES"}
+SHAPE = "La silueta y la escala de las partes son coherentes antes y después del contacto o la edición."
 
 
 def require(ok, message):
@@ -88,14 +89,20 @@ def prepare(path):
     require(spec["text"] is None or strings(spec["text"]), "Texto esperado inválido")
     require(isinstance(spec["references"], list), "Referencias inválidas")
     assets = {"image": digest_file(Path(path).parent, spec["image"])}
+    parts = []
     for n, ref in enumerate(spec["references"], 1):
-        keys(ref, ("file", "role"), f"R{n}")
+        keys(ref, ("file", "role", "parts"), f"R{n} (file, role, parts)")
         require(words(ref["role"]), f"Falta función de R{n}")
+        names = ref["parts"]
+        require(strings(names) and names, f"Falta inventario de R{n}")
+        distinct = {s.strip().casefold() for s in names}
+        require(len(distinct) == len(names), f"Piezas duplicadas en R{n}")
+        parts.extend(f"R{n} · {name.strip()}" for name in names)
         assets[f"R{n}"] = digest_file(Path(path).parent, ref["file"], reference=True)
     payload = json.dumps([spec, assets], sort_keys=True, ensure_ascii=False, allow_nan=False)
     fingerprint = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     missing = [name for name, value in assets.items() if not value]
-    report = dict(case_id=fingerprint, first_read="", export_check="", absence_check="", transcript=None,
+    report = dict(case_id=fingerprint, first_read="", blind_issues=None, export_check="", absence_check="", transcript=None,
                   reviewer="", independent=False, author_score=None, judge_score=None, axes={})
     for axis in AXES:
         tests = spec["claims"][axis]
@@ -115,7 +122,15 @@ def prepare(path):
             e = dict(claim=claim, verdict="", region="", expected="", seen="", action="")
             if axis == "physics":
                 e.update(global_effect="", rival="", discriminant="")
+            if axis == "references":
+                e.update(unrequested_changes="")
             entries.append(e)
+        if axis == "anatomy" and tests:
+            entries.append(dict(claim=SHAPE, verdict="", region="", expected="", seen="", action="",
+                                full_view="", anchor_a="", anchor_b="", projection=""))
+        if axis == "references":
+            for name in parts:
+                entries.append(dict(claim=name, verdict="", region="", expected="", seen="", action=""))
         report["axes"][axis] = dict(score=None, na_reason="", tests=entries)
     return spec, report, missing
 
@@ -132,6 +147,11 @@ def decide(spec, blank, missing, r):
     for field in ("first_read", "export_check", "absence_check"):
         if not words(r[field]):
             pending.append(f"Falta {field}")
+    if r["blind_issues"] is None:
+        pending.append("Falta registrar objeciones de la lectura ciega")
+    else:
+        require(strings(r["blind_issues"]), "Objeciones inválidas")
+        issues.extend(f"Lectura ciega: {finding}" for finding in r["blind_issues"])
     require(type(r["independent"]) is bool, "Independencia inválida")
     if not r["independent"] or not words(r["reviewer"]):
         pending.append("Falta revisión independiente")
@@ -181,6 +201,8 @@ def decide(spec, blank, missing, r):
                 required.add("action")
             if not all(words(t[field]) for field in required):
                 pending.append(f"{tag} evidencia incompleta")
+            elif "anchor_a" in t and t["anchor_a"].strip().casefold() == t["anchor_b"].strip().casefold():
+                pending.append(f"{tag} usar dos referencias de escala distintas")
     if "image" in missing:
         state = "PENDING"
     else:
