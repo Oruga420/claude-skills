@@ -153,6 +153,17 @@ skills:
       - "Se buscan soluciones existentes"
     requiere_confirmacion: true
 
+  blood-bending:
+    nombre: "Blood Bending"
+    categoria: "Language"
+    capabilities:
+      - Verificar e instalar el toolchain de Blood
+      - Escribir, probar y portar codigo .blood
+      - Compilar modulos WebAssembly para el navegador
+    activar_cuando:
+      - "Se invoca /blood-bending o la tarea toca archivos .blood"
+    requiere_confirmacion: true
+
   content-hash-cache-pattern:
     nombre: "Content Hash Cache"
     categoria: "Patterns"

@@ -21,7 +21,7 @@
 
 meta:
   version: 1
-  total_skills: 112
+  total_skills: 113
   maintainer: Oruga420
   read_before_use: true
   tip: >
@@ -1150,6 +1150,16 @@ skills:
     activation: /diagramas-de-sistemas
     category: workflows
     use_when: "Crear diagramas e informes de arquitectura de sistemas con la profundidad del ejemplo de referencia incluido: componentes, productos, servidores, flujos de requests y datos, runtime/LLM, cadencias, wo"
+
+  - name: blood-bending
+    folder: blood-bending/
+    activation: /blood-bending
+    category: language-patterns
+    triggers: ["blood-bending", "blood bending", "usa blood", "hazlo en blood", "rewrite this in Blood"]
+    use_when: "Write or port code in the Blood language (.blood files), or build a small deterministic WebAssembly core with it."
+    avoid_when: "DOM, three.js or WebGL code, or production systems that cannot absorb pre-1.0 breaking changes."
+    examples:
+      - "Reescribe la simulacion de este juego en Blood"
 
   - name: judge-charly-gamer
     folder: judge-charly-gamer/

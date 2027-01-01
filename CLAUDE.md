@@ -1,7 +1,7 @@
 # Claude Code Skills - Catalogo de Capabilities
 
 ## Proposito
-Este directorio contiene 95 skills y 44 comandos slash para Claude Code.
+Este directorio contiene 96 skills y 44 comandos slash para Claude Code.
 Cada skill tiene capabilities especificas definidas en archivos YAML dentro de `capabilities/`.
 
 ## Como activar skills

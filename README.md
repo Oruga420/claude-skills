@@ -1,6 +1,6 @@
 # Claude Code Skills & Commands
 
-A curated collection of **95 skills** and **44 slash commands** for [Claude Code](https://docs.anthropic.com/en/docs/claude-code), the AI-powered CLI by Anthropic. Built on top of the [Everything Claude Code (ECC)](https://github.com/nicobailey/everything-claude-code) ecosystem.
+A curated collection of **96 skills** and **44 slash commands** for [Claude Code](https://docs.anthropic.com/en/docs/claude-code), the AI-powered CLI by Anthropic. Built on top of the [Everything Claude Code (ECC)](https://github.com/nicobailey/everything-claude-code) ecosystem.
 
 Skills teach Claude domain-specific patterns, workflows, and best practices. Commands give you one-word shortcuts to trigger complex workflows.
 
@@ -117,6 +117,12 @@ Persistent, compounding knowledge bases powered by LLMs. Inspired by [Karpathy's
 |-------|-------------|
 | [cpp-coding-standards](./cpp-coding-standards/) | C++ coding standards based on the C++ Core Guidelines. Modern, safe, and idiomatic practices |
 | [cpp-testing](./cpp-testing/) | C++ testing with GoogleTest/CTest, diagnosing failing or flaky tests, adding coverage and sanitizers |
+
+### Blood
+
+| Skill | Description |
+|-------|-------------|
+| [blood-bending](./blood-bending/) | Prepares Claude for [Blood](https://github.com/anomalyco/blood), a young language that compiles to native code and WebAssembly: toolchain check, the official skill for the installed version, fit decision, build and port workflow, browser recipe |
 
 ### TypeScript/JavaScript & Frontend
 
